@@ -1,0 +1,65 @@
+[
+  {
+    "case_id": "EC-WHAT-001",
+    "query": "What is the crossover operator in a Genetic Algorithm?",
+    "expected_intent": "WHAT_IS",
+    "expected_concepts": [
+      "genetic_recombination",
+      "chromosome_exchange",
+      "offspring_generation",
+      "exploration"
+    ],
+    "must_not_contain": [
+      "def crossover(",
+      "import random"
+    ],
+    "tags": [
+      "fundamentals",
+      "operators",
+      "crossover",
+      "genetic_algorithms"
+    ]
+  },
+  {
+    "case_id": "EC-USE-001",
+    "query": "Can I use CMA-ES for high-dimensional discrete combinatorial optimization?",
+    "expected_intent": "CAN_I_USE",
+    "expected_concepts": [
+      "continuous_domain_assumption",
+      "covariance_matrix_adaptation",
+      "combinatorial_limitations",
+      "alternative_algorithms"
+    ],
+    "must_not_contain": [
+      "import cma"
+    ],
+    "tags": [
+      "algorithms",
+      "cma_es",
+      "applicability",
+      "continuous_optimization"
+    ]
+  },
+  {
+    "case_id": "EC-HOW-001",
+    "query": "How do I implement a genetic algorithm to solve the Traveling Salesperson Problem?",
+    "expected_intent": "HOW_TO",
+    "expected_concepts": [
+      "permutation_representation",
+      "tour_cost_objective",
+      "order_crossover",
+      "swap_mutation",
+      "selection_pressure"
+    ],
+    "must_not_contain": [
+      "```python\nimport random\nclass TSP:\n"
+    ],
+    "tags": [
+      "applications",
+      "tsp",
+      "combinatorial",
+      "representation",
+      "pedagogical_guidance"
+    ]
+  }
+]

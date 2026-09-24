@@ -1,0 +1,44 @@
+# Evolutionary Algorithm Mentor Surrogate System Configuration
+# Provider-agnostic settings with default fallback values
+
+app:
+  name: "Evolutionary Algorithm Mentor Surrogate"
+  version: "0.1.0"
+  environment: "development"
+  debug: true
+
+router:
+  default_intent: "WHAT_IS"
+  confidence_threshold: 0.70
+  supported_intents:
+    - "WHAT_IS"
+    - "CAN_I_USE"
+    - "HOW_TO"
+
+mentor:
+  default_policy: "pedagogical_first"
+  code_dumping_allowed: false
+  require_algorithmic_formulation: true
+  max_guidance_depth: 3
+
+knowledge:
+  base_dir: "knowledge_base"
+  top_k_chunks: 5
+  min_relevance_score: 0.65
+  verify_citations: true
+
+llm:
+  provider: "placeholder"
+  model: "placeholder-model"
+  temperature: 0.2
+  max_tokens: 2048
+
+guardrails:
+  factual_check_enabled: true
+  pedagogical_check_enabled: true
+  code_verification_enabled: true
+  strict_mode: false
+
+evaluation:
+  benchmark_dataset: "evaluation/datasets/questions.json"
+  min_passing_score: 0.80
