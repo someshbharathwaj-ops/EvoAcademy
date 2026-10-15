@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import {
   User,
   Sparkles,
@@ -45,10 +45,65 @@ export const MessageItem: React.FC<MessageItemProps> = ({
   const [feedbackSent, setFeedbackSent] = useState<"helpful" | "unhelpful" | null>(null);
   const [feedbackLoading, setFeedbackLoading] = useState(false);
 
+  // Defensive check: if response.answer accidentally contains raw JSON, extract answer content & sections
+  const { cleanAnswer, displaySections } = useMemo(() => {
+    if (!response?.answer) return { cleanAnswer: "", displaySections: response?.sections || [] };
+    const raw = response.answer.trim();
+    if (raw.startsWith("{") && (raw.includes('"answer"') || raw.includes('"sections"'))) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          const ans = typeof parsed.answer === "string" ? parsed.answer : "";
+          const parsedSecs = Array.isArray(parsed.sections) ? parsed.sections : [];
+          const combinedSecs =
+            response.sections && response.sections.length > 0
+              ? response.sections
+              : parsedSecs.filter((s: any) => s && s.title && s.content);
+          if (ans) {
+            return { cleanAnswer: ans, displaySections: combinedSecs };
+          }
+        }
+      } catch {
+        // Truncated or malformed JSON string inside answer: extract via regex
+        const ansMatch =
+          raw.match(/"answer"\s*:\s*"((?:[^"\\]|\\.)*)"/) ||
+          raw.match(/"answer"\s*:\s*"(.*?)(?="\s*,\s*"[a-zA-Z_]+"|\s*"sections"|\Z)/s);
+        if (ansMatch && ansMatch[1]) {
+          const extractedAns = ansMatch[1]
+            .replace(/\\"/g, '"')
+            .replace(/\\n/g, "\n")
+            .replace(/\\t/g, "\t")
+            .trim();
+
+          let secs = response.sections || [];
+          if (!secs || secs.length === 0) {
+            const secMatches = Array.from(
+              raw.matchAll(/\{\s*"title"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"content"\s*:\s*"((?:[^"\\]|\\.)*)/gs)
+            );
+            if (secMatches.length > 0) {
+              secs = secMatches
+                .map((m) => ({
+                  title: m[1].replace(/\\"/g, '"').replace(/\\n/g, "\n").trim(),
+                  content: m[2]
+                    .replace(/\\"/g, '"')
+                    .replace(/\\n/g, "\n")
+                    .replace(/["\r\n\t ]+$/, "")
+                    .trim(),
+                }))
+                .filter((s) => s.title || s.content);
+            }
+          }
+          return { cleanAnswer: extractedAns, displaySections: secs };
+        }
+      }
+    }
+    return { cleanAnswer: response.answer, displaySections: response?.sections || [] };
+  }, [response?.answer, response?.sections]);
+
   const handleCopyAnswer = async () => {
-    if (!response) return;
+    if (!cleanAnswer) return;
     try {
-      await navigator.clipboard.writeText(response.answer);
+      await navigator.clipboard.writeText(cleanAnswer);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -197,16 +252,16 @@ export const MessageItem: React.FC<MessageItemProps> = ({
           )}
 
           {/* Main Answer Content */}
-          {response?.answer && (
+          {cleanAnswer && (
             <div className="mt-1">
-              <MarkdownRenderer content={response.answer} />
+              <MarkdownRenderer content={cleanAnswer} />
             </div>
           )}
 
           {/* Structured Pedagogical Sections if provided separately */}
-          {response?.sections && response.sections.length > 0 && (
+          {displaySections && displaySections.length > 0 && (
             <div className="mt-4 space-y-3 pt-3 border-t border-slate-800/60">
-              {response.sections.map((sec, sIdx) => (
+              {displaySections.map((sec, sIdx) => (
                 <div key={sIdx} className="bg-slate-950/40 border border-slate-800 rounded-xl p-3.5">
                   <h4 className="text-xs font-semibold text-cyan-300 mb-1.5">
                     {sec.title}

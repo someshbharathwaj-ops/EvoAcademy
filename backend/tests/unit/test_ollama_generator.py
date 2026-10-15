@@ -368,3 +368,65 @@ def test_ollama_no_silent_fallback_in_pipeline() -> None:
         pipeline.process(req)
 
     assert any(w in str(exc_info.value).lower() for w in ["connection refused", "unreachable", "communicat", "failed"])
+
+
+def test_ollama_truncated_json_field_recovery() -> None:
+    # Model output was cut off mid-JSON (e.g. at token budget limit)
+    truncated_raw = (
+        '{\n'
+        '  "answer": "Memetic algorithms integrate global exploration with local refinement.",\n'
+        '  "sections": [\n'
+        '    {\n'
+        '      "title": "Algorithmic Premise",\n'
+        '      "content": "Combines GAs with localized hill-climbing heuristics."\n'
+    )
+
+    def truncated_client(req: urllib.request.Request, timeout: float) -> bytes:
+        return json.dumps({"response": truncated_raw}).encode("utf-8")
+
+    gen = OllamaResponseGenerator(http_client=truncated_client)
+    res = gen.generate(
+        query_text="What are memetic algorithms?",
+        intent=IntentType.OUT_OF_SCOPE,
+        evidence=[],
+        sufficiency=EvidenceSufficiency.NONE,
+        confidence=ConfidenceLevel.LOW,
+    )
+
+    # Must extract clean answer and NOT expose raw JSON string with braces
+    assert "Memetic algorithms integrate global exploration" in res.answer
+    assert not res.answer.strip().startswith("{")
+    assert '"answer":' not in res.answer
+    assert len(res.sections) >= 1
+    assert res.sections[0].title == "Algorithmic Premise"
+
+
+def test_ollama_json_with_raw_newlines() -> None:
+    # Model emits JSON with literal unescaped newlines in the string
+    raw_with_newlines = (
+        '{\n'
+        '  "answer": "First paragraph explaining GA concepts.\n\nSecond paragraph detailing selection pressure.",\n'
+        '  "sections": [],\n'
+        '  "guidance": ["Ensure population diversity."],\n'
+        '  "warnings": [],\n'
+        '  "follow_up_question": "How does tournament size affect diversity?",\n'
+        '  "cited_chunk_ids": []\n'
+        '}'
+    )
+
+    def newline_client(req: urllib.request.Request, timeout: float) -> bytes:
+        return json.dumps({"response": raw_with_newlines}).encode("utf-8")
+
+    gen = OllamaResponseGenerator(http_client=newline_client)
+    res = gen.generate(
+        query_text="Explain GA selection",
+        intent=IntentType.WHAT_IS,
+        evidence=[],
+        sufficiency=EvidenceSufficiency.NONE,
+        confidence=ConfidenceLevel.LOW,
+    )
+
+    assert "First paragraph explaining GA concepts." in res.answer
+    assert "Second paragraph detailing selection pressure." in res.answer
+    assert not res.answer.strip().startswith("{")
+
