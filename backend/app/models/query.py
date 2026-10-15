@@ -30,6 +30,8 @@ class IntentType(str, Enum):
     WHAT_IS = "WHAT_IS"
     CAN_I_USE = "CAN_I_USE"
     HOW_TO = "HOW_TO"
+    CODE_HELP = "CODE_HELP"
+    OUT_OF_SCOPE = "OUT_OF_SCOPE"
 
 
 class Query(BaseModel):

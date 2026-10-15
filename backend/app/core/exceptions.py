@@ -39,6 +39,11 @@ class LLMProviderError(MentorSystemError):
     pass
 
 
+class ModelUnavailableError(LLMProviderError):
+    """Raised when a requested local model, weights, or inference runtime is unavailable."""
+    pass
+
+
 class EvaluationError(MentorSystemError):
     """Raised when running benchmark or response evaluation pipelines."""
     pass

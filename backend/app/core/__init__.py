@@ -1,6 +1,6 @@
 """Core utilities including configuration, logging, and custom exceptions."""
 
-from app.core.config import SystemConfig, get_config
+from app.core.config import SystemConfig, get_config, settings
 from app.core.exceptions import (
     ConfigurationError,
     EvaluationError,

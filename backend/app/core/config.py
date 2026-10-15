@@ -4,6 +4,7 @@ Loads settings from YAML configuration files and environment variables while
 remaining strictly model/provider-agnostic.
 """
 
+import os
 from pathlib import Path
 from typing import Any
 import yaml
@@ -38,17 +39,37 @@ class MentorSettings(BaseModel):
 class KnowledgeSettings(BaseModel):
     """Knowledge store and retrieval configuration."""
     base_dir: str = "knowledge_base"
+    persist_dir: str = "data/chroma_db"
+    collection_name: str = "evolutionary_knowledge"
     top_k_chunks: int = 5
     min_relevance_score: float = 0.65
     verify_citations: bool = True
+    embedding_provider: str = "local"
+    embedding_model: str = "all-MiniLM-L6-v2"
+    embedding_dimension: int = 384
+    chunk_size_tokens: int = 400
+    chunk_overlap_tokens: int = 60
+
+    # Phase 7: Hybrid Retrieval settings
+    retrieval_mode: str = "hybrid"  # "dense", "bm25", "hybrid"
+    bm25_persist_path: str = "data/bm25/bm25_index.json"
+    dense_candidate_k: int = 10
+    bm25_candidate_k: int = 10
+    rrf_k: int = 60
+    dense_weight: float = 1.0
+    bm25_weight: float = 1.0
 
 
 class LLMSettings(BaseModel):
     """Provider-agnostic LLM configuration."""
-    provider: str = "placeholder"
-    model: str = "placeholder-model"
+    provider: str = "mock"
+    model: str = "qwen3:8b"
+    base_url: str = "http://127.0.0.1:11434"
     temperature: float = 0.2
     max_tokens: int = 2048
+    timeout_seconds: float = 60.0
+    retry_attempts: int = 2
+    retry_backoff_factor: float = 1.5
 
 
 class GuardrailSettings(BaseModel):
@@ -86,11 +107,45 @@ class SystemConfig(BaseModel):
             Validated SystemConfig instance.
         """
         config_path = Path(path)
-        if not config_path.exists():
-            return cls()
+        data: dict[str, Any] = {}
+        if config_path.exists():
+            with open(config_path, "r", encoding="utf-8") as f:
+                data = yaml.safe_load(f) or {}
 
-        with open(config_path, "r", encoding="utf-8") as f:
-            data: dict[str, Any] = yaml.safe_load(f) or {}
+        # Allow environment variable overrides for test and offline isolation
+        env_emb_provider = os.getenv("EVO_EMBEDDING_PROVIDER")
+        if env_emb_provider:
+            if "knowledge" not in data:
+                data["knowledge"] = {}
+            data["knowledge"]["embedding_provider"] = env_emb_provider
+
+        # LLM and generator environment variable overrides
+        env_llm_provider = os.getenv("EVO_LLM_PROVIDER") or os.getenv("EVO_GENERATOR_PROVIDER")
+        if env_llm_provider:
+            if "llm" not in data:
+                data["llm"] = {}
+            data["llm"]["provider"] = env_llm_provider
+
+        env_llm_model = os.getenv("EVO_LLM_MODEL") or os.getenv("EVO_OLLAMA_MODEL")
+        if env_llm_model:
+            if "llm" not in data:
+                data["llm"] = {}
+            data["llm"]["model"] = env_llm_model
+
+        env_base_url = os.getenv("EVO_OLLAMA_BASE_URL")
+        if env_base_url:
+            if "llm" not in data:
+                data["llm"] = {}
+            data["llm"]["base_url"] = env_base_url
+
+        env_timeout = os.getenv("EVO_LLM_TIMEOUT")
+        if env_timeout:
+            if "llm" not in data:
+                data["llm"] = {}
+            try:
+                data["llm"]["timeout_seconds"] = float(env_timeout)
+            except ValueError:
+                pass
 
         return cls(**data)
 
@@ -98,3 +153,7 @@ class SystemConfig(BaseModel):
 def get_config(path: str | Path = "configs/config.yaml") -> SystemConfig:
     """Convenience helper to load application configuration."""
     return SystemConfig.from_yaml(path)
+
+
+settings: SystemConfig = get_config()
+

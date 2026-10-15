@@ -4,11 +4,27 @@ Defines the structure of answers, pedagogical guidance, code snippets,
 and attribution citations produced by the system.
 """
 
+from enum import Enum
 from typing import Any, Optional
 from pydantic import BaseModel, Field
 
 from app.models.knowledge import Citation
 from app.models.query import IntentType
+
+
+class ConfidenceLevel(str, Enum):
+    """Categorical confidence score for mentor response assertions."""
+
+    HIGH = "HIGH"
+    MEDIUM = "MEDIUM"
+    LOW = "LOW"
+
+
+class ResponseSection(BaseModel):
+    """Pedagogically structured section of a mentor response."""
+
+    title: str = Field(..., description="Section title (e.g., 'Definition', 'Intuition', 'Example').")
+    content: str = Field(..., description="Educational content for this section.")
 
 
 class MentorResponse(BaseModel):
