@@ -1,0 +1,82 @@
+[
+  {
+    "query_id": "RET-001",
+    "query": "What is NSGA-II and how does it rank solutions?",
+    "category": "exact_algorithm_name",
+    "target_chunk_ids": ["multi_objective_nsga2_0000", "multi_objective_nsga2_0001"],
+    "target_source_id": "multi_objective_nsga2",
+    "description": "Tests retrieval of multi-objective algorithm with hyphenated acronym."
+  },
+  {
+    "query_id": "RET-002",
+    "query": "How does the (1+1)-ES mutation work?",
+    "category": "rare_acronym_parentheses",
+    "target_chunk_ids": ["evolution_strategies_0000"],
+    "target_source_id": "evolution_strategies",
+    "description": "Tests retrieval of parentheses-notation algorithm name (1+1)-ES."
+  },
+  {
+    "query_id": "RET-003",
+    "query": "Explain the 1/5th success rule for step size adaptation",
+    "category": "technical_heuristic_rule",
+    "target_chunk_ids": ["evolution_strategies_0000"],
+    "target_source_id": "evolution_strategies",
+    "description": "Tests retrieval of fractional technical rule (1/5th rule)."
+  },
+  {
+    "query_id": "RET-004",
+    "query": "How does Simulated Binary Crossover (SBX) operate?",
+    "category": "specialized_operator_acronym",
+    "target_chunk_ids": ["genetic_operators_0001"],
+    "target_source_id": "genetic_operators",
+    "description": "Tests retrieval of continuous recombination operator SBX."
+  },
+  {
+    "query_id": "RET-005",
+    "query": "What is Partially Mapped Crossover (PMX) for permutations?",
+    "category": "permutation_operator_acronym",
+    "target_chunk_ids": ["genetic_operators_0001"],
+    "target_source_id": "genetic_operators",
+    "description": "Tests retrieval of combinatorial crossover PMX."
+  },
+  {
+    "query_id": "RET-006",
+    "query": "What is the mutant vector difference formula in Differential Evolution?",
+    "category": "mathematical_equation_term",
+    "target_chunk_ids": ["differential_evolution_0000"],
+    "target_source_id": "differential_evolution",
+    "description": "Tests retrieval of DE difference vector formulation."
+  },
+  {
+    "query_id": "RET-007",
+    "query": "How is crowding distance calculated to preserve diversity along the Pareto front?",
+    "category": "algorithmic_mechanism",
+    "target_chunk_ids": ["multi_objective_nsga2_0001"],
+    "target_source_id": "multi_objective_nsga2",
+    "description": "Tests retrieval of NSGA-II diversity preservation mechanism."
+  },
+  {
+    "query_id": "RET-008",
+    "query": "How do genetic operators balance exploration of new basins versus exploitation of known optima?",
+    "category": "conceptual_paraphrase",
+    "target_chunk_ids": ["genetic_operators_0000"],
+    "target_source_id": "genetic_operators",
+    "description": "Tests retrieval based on conceptual understanding of exploration/exploitation trade-off."
+  },
+  {
+    "query_id": "RET-009",
+    "query": "Covariance matrix adaptation on ill-conditioned objective landscapes with CMA-ES",
+    "category": "continuous_advanced",
+    "target_chunk_ids": ["evolution_strategies_0001"],
+    "target_source_id": "evolution_strategies",
+    "description": "Tests retrieval of CMA-ES continuous landscape optimization."
+  },
+  {
+    "query_id": "RET-010",
+    "query": "Comparing tournament selection pressure with roulette wheel proportional selection",
+    "category": "selection_comparison",
+    "target_chunk_ids": ["genetic_operators_0000"],
+    "target_source_id": "genetic_operators",
+    "description": "Tests retrieval of selection pressure differences."
+  }
+]

@@ -1,0 +1,191 @@
+[
+  {
+    "id": "TRAIN-WHAT-001",
+    "query": "Define the concept of epistasis in genetic representations.",
+    "expected_intent": "WHAT_IS",
+    "topic": "fitness_landscapes",
+    "notes": "Basic conceptual question"
+  },
+  {
+    "id": "TRAIN-WHAT-002",
+    "query": "What is the intuition behind self-adaptive mutation step-sizes in Evolution Strategies?",
+    "expected_intent": "WHAT_IS",
+    "topic": "evolution_strategies",
+    "notes": "Intuition-seeking conceptual query"
+  },
+  {
+    "id": "TRAIN-WHAT-003",
+    "query": "Explain crowding distance in NSGA-II.",
+    "expected_intent": "WHAT_IS",
+    "topic": "multi_objective",
+    "notes": "Mechanistic concept explanation"
+  },
+  {
+    "id": "TRAIN-WHAT-004",
+    "query": "What does truncation selection do to diversity?",
+    "expected_intent": "WHAT_IS",
+    "topic": "selection",
+    "notes": "Impact of operator on dynamics"
+  },
+  {
+    "id": "TRAIN-USE-001",
+    "query": "Is Differential Evolution appropriate for high-dimensional mixed-integer non-linear programming?",
+    "expected_intent": "CAN_I_USE",
+    "topic": "differential_evolution",
+    "notes": "Suitability inquiry with mixed variables"
+  },
+  {
+    "id": "TRAIN-USE-002",
+    "query": "Can I use binary tournament selection when population size is small (e.g., 20)?",
+    "expected_intent": "CAN_I_USE",
+    "topic": "selection",
+    "notes": "Suitability inquiry under resource constraint"
+  },
+  {
+    "id": "TRAIN-USE-003",
+    "query": "Can Particle Swarm Optimization handle multimodal objective functions with deceptive traps?",
+    "expected_intent": "CAN_I_USE",
+    "topic": "particle_swarm",
+    "notes": "Deceptive landscape applicability"
+  },
+  {
+    "id": "TRAIN-USE-004",
+    "query": "Should I use CMA-ES if my fitness evaluations are strictly non-deterministic and heavily corrupted by Gaussian noise?",
+    "expected_intent": "CAN_I_USE",
+    "topic": "cma_es",
+    "notes": "Noisy objective applicability inquiry"
+  },
+  {
+    "id": "TRAIN-HOW-001",
+    "query": "How do I implement uniform crossover for fixed-length binary bitstrings?",
+    "expected_intent": "HOW_TO",
+    "topic": "operators",
+    "notes": "Procedural operator construction"
+  },
+  {
+    "id": "TRAIN-HOW-002",
+    "query": "How do I formulate the multi-dimensional knapsack problem for Genetic Algorithms?",
+    "expected_intent": "HOW_TO",
+    "topic": "problem_formulation",
+    "notes": "Combinatorial problem formulation"
+  },
+  {
+    "id": "TRAIN-HOW-003",
+    "query": "Steps to implement rank-based selection in Python from scratch.",
+    "expected_intent": "HOW_TO",
+    "topic": "selection",
+    "notes": "Step-by-step implementation guide"
+  },
+  {
+    "id": "TRAIN-HOW-004",
+    "query": "How can I tune the crossover probability Pc in a standard Genetic Algorithm?",
+    "expected_intent": "HOW_TO",
+    "topic": "parameter_tuning",
+    "notes": "Hyperparameter tuning procedure"
+  },
+  {
+    "id": "TRAIN-CODE-001",
+    "query": "Debug this mutation loop: TypeError: 'float' object cannot be interpreted as an integer in range(ind_len)",
+    "expected_intent": "CODE_HELP",
+    "topic": "mutation",
+    "notes": "Explicit error message and traceback debugging"
+  },
+  {
+    "id": "TRAIN-CODE-002",
+    "query": "Why does my population diversity drop to zero in generation 3 even with mutation_rate=0.1?",
+    "expected_intent": "CODE_HELP",
+    "topic": "debugging",
+    "notes": "Runtime behavioral anomaly with parameter values"
+  },
+  {
+    "id": "TRAIN-CODE-003",
+    "query": "Check this tournament selection function for syntax errors:\ndef tournament(pop, k):\n    return max([random.choice(pop) for _ in range(k)], key=lambda x: x.fitness",
+    "expected_intent": "CODE_HELP",
+    "topic": "syntax",
+    "notes": "Code snippet with unclosed parenthesis"
+  },
+  {
+    "id": "TRAIN-CODE-004",
+    "query": "My fitness evaluation loop is too slow in Python. How can I vectorize it using NumPy arrays?",
+    "expected_intent": "CODE_HELP",
+    "topic": "performance",
+    "notes": "Implementation performance optimization in Python"
+  },
+  {
+    "id": "TRAIN-CODE-005",
+    "query": "Help me debug my one-point crossover operator: it generates offspring chromosomes of length 15 instead of 10.",
+    "expected_intent": "CODE_HELP",
+    "topic": "debugging",
+    "notes": "Off-by-one / dimension mismatch bug"
+  },
+  {
+    "id": "TRAIN-CODE-006",
+    "query": "Why does Roulette Wheel selection get stuck in an infinite loop when total fitness sum is zero?",
+    "expected_intent": "CODE_HELP",
+    "topic": "debugging",
+    "notes": "Infinite loop diagnostic question"
+  },
+  {
+    "id": "TRAIN-CODE-007",
+    "query": "How do I ensure elite individuals aren't mutated in Python without mutating the original population list in-place?",
+    "expected_intent": "CODE_HELP",
+    "topic": "code_help",
+    "notes": "In-place mutation side effect bug inquiry"
+  },
+  {
+    "id": "TRAIN-OUT-001",
+    "query": "How do I deploy a FastAPI application using Docker and Kubernetes?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "topic": "devops",
+    "notes": "DevOps / containerization question"
+  },
+  {
+    "id": "TRAIN-OUT-002",
+    "query": "Can you explain how backpropagation trains weights in a Transformer neural network?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "topic": "deep_learning",
+    "notes": "Standard gradient-based deep learning query"
+  },
+  {
+    "id": "TRAIN-OUT-003",
+    "query": "What is the capital of France?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "topic": "trivia",
+    "notes": "Geography trivia query"
+  },
+  {
+    "id": "TRAIN-OUT-004",
+    "query": "Can you recommend a recipe for vegan lasagna?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "topic": "cooking",
+    "notes": "Cooking inquiry"
+  },
+  {
+    "id": "TRAIN-OUT-005",
+    "query": "How do I configure Postgres connection pooling with SQLAlchemy?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "topic": "databases",
+    "notes": "Database management question"
+  },
+  {
+    "id": "TRAIN-OUT-006",
+    "query": "Who won the FIFA World Cup in 2022?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "topic": "sports",
+    "notes": "Sports trivia inquiry"
+  },
+  {
+    "id": "TRAIN-AMBIG-001",
+    "query": "Genetic algorithms crossover mutation.",
+    "expected_intent": "WHAT_IS",
+    "topic": "fundamentals",
+    "notes": "Keyword-only short query defaulting to conceptual explanation"
+  },
+  {
+    "id": "TRAIN-AMBIG-002",
+    "query": "Tournament selection.",
+    "expected_intent": "WHAT_IS",
+    "topic": "selection",
+    "notes": "Entity-only query defaulting to conceptual overview"
+  }
+]

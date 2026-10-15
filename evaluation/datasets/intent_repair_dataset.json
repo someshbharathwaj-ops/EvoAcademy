@@ -1,0 +1,290 @@
+[
+  {
+    "id": "INTENT-DEV-001",
+    "query": "What is the 1/5 success rule in evolution strategies?",
+    "expected_intent": "WHAT_IS",
+    "split": "dev",
+    "pair_group": "one_fifth_rule",
+    "notes": "Minimal pair: conceptual inquiry on ES step size"
+  },
+  {
+    "id": "INTENT-DEV-002",
+    "query": "How do I apply the 1/5 success rule to adjust mutation step size?",
+    "expected_intent": "HOW_TO",
+    "split": "dev",
+    "pair_group": "one_fifth_rule",
+    "notes": "Minimal pair: procedural guidance inquiry on ES step size"
+  },
+  {
+    "id": "INTENT-DEV-003",
+    "query": "Implement the 1/5 success rule in my algorithm.",
+    "expected_intent": "HOW_TO",
+    "split": "dev",
+    "pair_group": "one_fifth_rule",
+    "notes": "Minimal pair: procedural implementation request"
+  },
+  {
+    "id": "INTENT-DEV-004",
+    "query": "Can I use an Evolution Strategy for this combinatorial routing problem?",
+    "expected_intent": "CAN_I_USE",
+    "split": "dev",
+    "pair_group": "es_suitability",
+    "notes": "Minimal pair: ES applicability inquiry"
+  },
+  {
+    "id": "INTENT-DEV-005",
+    "query": "What is binary tournament selection?",
+    "expected_intent": "WHAT_IS",
+    "split": "dev",
+    "pair_group": "tournament_selection",
+    "notes": "Conceptual definition of selection operator"
+  },
+  {
+    "id": "INTENT-DEV-006",
+    "query": "How do I implement binary tournament selection without duplicate sampling?",
+    "expected_intent": "HOW_TO",
+    "split": "dev",
+    "pair_group": "tournament_selection",
+    "notes": "Procedural implementation instructions"
+  },
+  {
+    "id": "INTENT-DEV-007",
+    "query": "Why does my tournament selection get stuck choosing the same individual repeatedly?",
+    "expected_intent": "CODE_HELP",
+    "split": "dev",
+    "pair_group": "tournament_selection",
+    "notes": "Runtime behavioral anomaly debugging"
+  },
+  {
+    "id": "INTENT-DEV-008",
+    "query": "Can I use binary tournament selection when population size is very small?",
+    "expected_intent": "CAN_I_USE",
+    "split": "dev",
+    "pair_group": "tournament_selection",
+    "notes": "Applicability under population constraint"
+  },
+  {
+    "id": "INTENT-DEV-009",
+    "query": "What is the covariance matrix adaptation mechanism in CMA-ES?",
+    "expected_intent": "WHAT_IS",
+    "split": "dev",
+    "pair_group": "cma_es",
+    "notes": "Theoretical concept inquiry"
+  },
+  {
+    "id": "INTENT-DEV-010",
+    "query": "How does CMA-ES update the covariance matrix step by step?",
+    "expected_intent": "HOW_TO",
+    "split": "dev",
+    "pair_group": "cma_es",
+    "notes": "Procedural algorithmic formulation"
+  },
+  {
+    "id": "INTENT-DEV-011",
+    "query": "My CMA-ES covariance matrix contains NaNs after generation 50. How should I diagnose this?",
+    "expected_intent": "CODE_HELP",
+    "split": "dev",
+    "pair_group": "cma_es",
+    "notes": "Numerical corruption debugging"
+  },
+  {
+    "id": "INTENT-DEV-012",
+    "query": "Can I use CMA-ES for high-dimensional combinatorial problems?",
+    "expected_intent": "CAN_I_USE",
+    "split": "dev",
+    "pair_group": "cma_es",
+    "notes": "Continuous vs discrete suitability inquiry"
+  },
+  {
+    "id": "INTENT-DEV-013",
+    "query": "What is roulette wheel selection with fitness proportionate scaling?",
+    "expected_intent": "WHAT_IS",
+    "split": "dev",
+    "pair_group": "roulette_selection",
+    "notes": "Conceptual definition of proportionate selection"
+  },
+  {
+    "id": "INTENT-DEV-014",
+    "query": "Why does my roulette wheel selection crash with ZeroDivisionError when all fitnesses are equal?",
+    "expected_intent": "CODE_HELP",
+    "split": "dev",
+    "pair_group": "roulette_selection",
+    "notes": "Runtime exception troubleshooting"
+  },
+  {
+    "id": "INTENT-DEV-015",
+    "query": "My Genetic Algorithm gets stuck in a local minimum after 10 generations. What is wrong with my code?",
+    "expected_intent": "CODE_HELP",
+    "split": "dev",
+    "pair_group": "debugging_ga",
+    "notes": "Troubleshooting request with 'what is wrong' trigger"
+  },
+  {
+    "id": "INTENT-DEV-016",
+    "query": "How do I deploy an Express REST API using Docker containers?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "split": "dev",
+    "pair_group": "out_of_scope_dev",
+    "notes": "Web dev / DevOps inquiry"
+  },
+  {
+    "id": "INTENT-DEV-017",
+    "query": "What is the capital of Australia?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "split": "dev",
+    "pair_group": "out_of_scope_dev",
+    "notes": "Geography trivia"
+  },
+  {
+    "id": "INTENT-DEV-018",
+    "query": "Can you recommend a recipe for chocolate chip cookies?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "split": "dev",
+    "pair_group": "out_of_scope_dev",
+    "notes": "Culinary inquiry"
+  },
+  {
+    "id": "INTENT-HELD-001",
+    "query": "What is crowding distance in NSGA-II?",
+    "expected_intent": "WHAT_IS",
+    "split": "held_out",
+    "pair_group": "nsga2_crowding",
+    "notes": "Held-out: conceptual definition"
+  },
+  {
+    "id": "INTENT-HELD-002",
+    "query": "How does NSGA-II maintain diversity along the Pareto front using crowding distance?",
+    "expected_intent": "HOW_TO",
+    "split": "held_out",
+    "pair_group": "nsga2_crowding",
+    "notes": "Held-out: procedural operator mechanics"
+  },
+  {
+    "id": "INTENT-HELD-003",
+    "query": "My NSGA-II non-dominated sorting is running extremely slowly with 500 individuals. How can I optimize it?",
+    "expected_intent": "CODE_HELP",
+    "split": "held_out",
+    "pair_group": "nsga2_crowding",
+    "notes": "Held-out: performance troubleshooting"
+  },
+  {
+    "id": "INTENT-HELD-004",
+    "query": "Can I use NSGA-II when optimizing an objective function with 15 conflicting objectives?",
+    "expected_intent": "CAN_I_USE",
+    "split": "held_out",
+    "pair_group": "nsga2_crowding",
+    "notes": "Held-out: many-objective scalability constraint"
+  },
+  {
+    "id": "INTENT-HELD-005",
+    "query": "What is the DE/rand/1/bin strategy in Differential Evolution?",
+    "expected_intent": "WHAT_IS",
+    "split": "held_out",
+    "pair_group": "de_strategy",
+    "notes": "Held-out: algorithmic definition"
+  },
+  {
+    "id": "INTENT-HELD-006",
+    "query": "How do I implement binomial crossover for Differential Evolution in Python?",
+    "expected_intent": "HOW_TO",
+    "split": "held_out",
+    "pair_group": "de_strategy",
+    "notes": "Held-out: procedural implementation steps"
+  },
+  {
+    "id": "INTENT-HELD-007",
+    "query": "Why is my DE/rand/1 implementation converging to the exact same coordinate on every dimension?",
+    "expected_intent": "CODE_HELP",
+    "split": "held_out",
+    "pair_group": "de_strategy",
+    "notes": "Held-out: premature convergence bug diagnostic"
+  },
+  {
+    "id": "INTENT-HELD-008",
+    "query": "Can I use Differential Evolution for integer-constrained job shop scheduling?",
+    "expected_intent": "CAN_I_USE",
+    "split": "held_out",
+    "pair_group": "de_strategy",
+    "notes": "Held-out: discrete representation suitability"
+  },
+  {
+    "id": "INTENT-HELD-009",
+    "query": "Explain how Differential Evolution generates donor vectors using mutation difference vectors.",
+    "expected_intent": "HOW_TO",
+    "split": "held_out",
+    "pair_group": "de_strategy",
+    "notes": "Held-out: procedural query starting with 'Explain how'"
+  },
+  {
+    "id": "INTENT-HELD-010",
+    "query": "My TSP tour contains duplicate cities after crossover. Why did standard 1-point crossover break my permutations?",
+    "expected_intent": "CODE_HELP",
+    "split": "held_out",
+    "pair_group": "tsp_permutation",
+    "notes": "Held-out: operator violation debugging with 'why did' trigger"
+  },
+  {
+    "id": "INTENT-HELD-011",
+    "query": "Steps to formulate a multi-objective traveling salesperson problem using NSGA-II.",
+    "expected_intent": "HOW_TO",
+    "split": "held_out",
+    "pair_group": "tsp_formulation",
+    "notes": "Held-out: procedural problem formulation without explicit 'how to' trigger"
+  },
+  {
+    "id": "INTENT-HELD-012",
+    "query": "Can I use partially mapped crossover (PMX) for permutation-encoded scheduling?",
+    "expected_intent": "CAN_I_USE",
+    "split": "held_out",
+    "pair_group": "tsp_permutation",
+    "notes": "Held-out: operator compatibility inquiry for permutation"
+  },
+  {
+    "id": "INTENT-HELD-013",
+    "query": "What novel mitigation strategy was proposed by Karns and Desell to reduce evaluation time bias in asynchronous EAs?",
+    "expected_intent": "HOW_TO",
+    "split": "held_out",
+    "pair_group": "gecco_research",
+    "notes": "Held-out: research paper procedural mitigation inquiry with 'novel' keyword"
+  },
+  {
+    "id": "INTENT-HELD-014",
+    "query": "What is wrong with my fitness evaluation function? It returns identical values for all individuals.",
+    "expected_intent": "CODE_HELP",
+    "split": "held_out",
+    "pair_group": "held_debugging",
+    "notes": "Held-out: debugging inquiry with 'What is wrong with my' phrasing"
+  },
+  {
+    "id": "INTENT-HELD-015",
+    "query": "My non-dominated sorting loop has a bug where off-by-one errors happen. What is wrong?",
+    "expected_intent": "CODE_HELP",
+    "split": "held_out",
+    "pair_group": "held_debugging",
+    "notes": "Held-out: code help inquiry with 'has a bug' and 'What is wrong?'"
+  },
+  {
+    "id": "INTENT-HELD-016",
+    "query": "How do I configure SSL termination in Nginx for microservices?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "split": "held_out",
+    "pair_group": "out_of_scope_held",
+    "notes": "Held-out: networking infrastructure inquiry"
+  },
+  {
+    "id": "INTENT-HELD-017",
+    "query": "Who wrote the play Hamlet?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "split": "held_out",
+    "pair_group": "out_of_scope_held",
+    "notes": "Held-out: literature trivia inquiry"
+  },
+  {
+    "id": "INTENT-HELD-018",
+    "query": "What is Apple stock trading at today?",
+    "expected_intent": "OUT_OF_SCOPE",
+    "split": "held_out",
+    "pair_group": "out_of_scope_held",
+    "notes": "Held-out: financial stock price inquiry"
+  }
+]

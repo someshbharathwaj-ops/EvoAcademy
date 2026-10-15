@@ -1,4 +1,4 @@
-"""Test that interfaces and placeholder implementations raise NotImplementedError as intended."""
+"""Test that interfaces and implementations conform to architectural contracts."""
 
 import pytest
 from app.evaluation.evaluator import MentorEvaluator
@@ -11,21 +11,40 @@ from app.mentor.mentor import EvolutionaryMentor
 from app.mentor.policies import CanIUsePolicy, HowToPolicy, WhatIsPolicy
 from app.models.query import IntentType, Query
 from app.models.response import MentorResponse
-from app.router.intent_classifier import IntentClassifier
+from app.router.intent_classifier import BaseIntentClassifier, IntentClassifier
+from app.services.mentor_service import BaseMentorService, MentorService
 
 
-def test_intent_classifier_placeholder() -> None:
-    """Ensure IntentClassifier.classify raises NotImplementedError."""
+def test_intent_classifier_implementation_and_contract() -> None:
+    """Verify IntentClassifier processes queries and BaseIntentClassifier enforces contract."""
+    # Base abstract class raises NotImplementedError
+    class DummyClassifier(BaseIntentClassifier):
+        def classify(self, query: str | Query) -> IntentType:
+            return super().classify(query)
+
+        def classify_with_confidence(self, query: str | Query) -> tuple[IntentType, float]:
+            return super().classify_with_confidence(query)
+
+    dummy = DummyClassifier()
+    with pytest.raises(NotImplementedError):
+        dummy.classify("test")
+
+    # Concrete IntentClassifier resolves intent
     classifier = IntentClassifier()
-    with pytest.raises(NotImplementedError):
-        classifier.classify("What is Differential Evolution?")
+    assert classifier.classify("What is Differential Evolution?") == IntentType.WHAT_IS
 
 
-def test_retriever_placeholder() -> None:
-    """Ensure KnowledgeRetriever.retrieve raises NotImplementedError."""
-    retriever = KnowledgeRetriever()
+def test_retriever_contract() -> None:
+    """Ensure BaseRetriever enforces abstract contract."""
+    from app.knowledge.retriever import BaseRetriever
+
+    class DummyRetriever(BaseRetriever):
+        def retrieve(self, query, top_k=5, filters=None):
+            return super().retrieve(query, top_k, filters)
+
+    dummy = DummyRetriever()
     with pytest.raises(NotImplementedError):
-        retriever.retrieve("genetic drift")
+        dummy.retrieve("genetic drift")
 
 
 def test_mentor_policies_guidelines() -> None:
@@ -48,21 +67,30 @@ def test_mentor_policies_guidelines() -> None:
         what_is.build_prompt_guidance(q, [])
 
 
-def test_guardrails_placeholders() -> None:
-    """Ensure guardrails raise NotImplementedError on validate."""
+def test_guardrails_implementation_and_contract() -> None:
+    """Ensure BaseGuardrail enforces abstract contract while concrete guardrails execute."""
+    from app.guardrails.factual import BaseGuardrail, GuardrailCheckResult
+
+    class DummyGuardrail(BaseGuardrail):
+        def validate(self, candidate_response, evidence, **kwargs):
+            return super().validate(candidate_response, evidence, **kwargs)
+
+    dummy = DummyGuardrail()
     candidate = MentorResponse(
-        answer="test",
+        answer="A genetic algorithm is a metaheuristic inspired by natural selection.",
         intent=IntentType.WHAT_IS,
     )
-
     with pytest.raises(NotImplementedError):
-        FactualGuardrail().validate(candidate, [])
+        dummy.validate(candidate, [])
 
-    with pytest.raises(NotImplementedError):
-        PedagogicalGuardrail().validate(candidate, [])
+    factual_res = FactualGuardrail().validate(candidate, [])
+    assert isinstance(factual_res, GuardrailCheckResult)
 
-    with pytest.raises(NotImplementedError):
-        CodeGuardrail().validate(candidate, [])
+    ped_res = PedagogicalGuardrail().validate(candidate, [])
+    assert isinstance(ped_res, GuardrailCheckResult)
+
+    code_res = CodeGuardrail().validate(candidate, [])
+    assert isinstance(code_res, GuardrailCheckResult)
 
 
 def test_llm_provider_factory_and_stubs() -> None:
@@ -73,11 +101,16 @@ def test_llm_provider_factory_and_stubs() -> None:
         stub.generate([])
 
 
-def test_mentor_service_placeholder() -> None:
-    """Ensure MentorService.process_query raises NotImplementedError."""
-    from app.services.mentor_service import MentorService
-    service = MentorService()
-    q = Query(query_id="s1", text="test query")
+def test_mentor_service_implementation_and_contract() -> None:
+    """Ensure BaseMentorService raises NotImplementedError while MentorService executes."""
+    base_service = BaseMentorService()
+    q = Query(query_id="s1", text="What is mutation?")
     with pytest.raises(NotImplementedError):
-        service.process_query(q)
+        base_service.process_query(q)
 
+    # Concrete service processes query
+    service = MentorService()
+    res = service.process_query(q)
+    assert res is not None
+    assert res.intent == IntentType.WHAT_IS
+    assert len(res.answer) > 0

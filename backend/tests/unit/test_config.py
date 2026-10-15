@@ -22,4 +22,4 @@ def test_load_config_from_yaml() -> None:
         cfg = get_config(config_file)
         assert cfg.app.name == "Evolutionary Algorithm Mentor Surrogate"
         assert cfg.router.confidence_threshold >= 0.0
-        assert cfg.llm.provider == "placeholder"
+        assert cfg.llm.provider in ("placeholder", "mock", "ollama")

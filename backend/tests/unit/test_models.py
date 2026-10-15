@@ -13,7 +13,9 @@ def test_intent_type_enum() -> None:
     assert IntentType.WHAT_IS == "WHAT_IS"
     assert IntentType.CAN_I_USE == "CAN_I_USE"
     assert IntentType.HOW_TO == "HOW_TO"
-    assert len(IntentType) == 3
+    assert IntentType.CODE_HELP == "CODE_HELP"
+    assert IntentType.OUT_OF_SCOPE == "OUT_OF_SCOPE"
+    assert len(IntentType) == 5
 
 
 def test_query_instantiation() -> None:

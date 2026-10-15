@@ -27,4 +27,4 @@ def test_benchmark_dataset_schema() -> None:
         test_case = TestCase(**item)
         assert test_case.case_id.startswith("EC-")
         assert len(test_case.query) > 0
-        assert test_case.expected_intent in {"WHAT_IS", "CAN_I_USE", "HOW_TO"}
+        assert test_case.expected_intent in {"WHAT_IS", "CAN_I_USE", "HOW_TO", "CODE_HELP", "OUT_OF_SCOPE"}
