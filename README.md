@@ -1,229 +1,187 @@
-# Evolutionary Algorithm Mentor Surrogate
+# EvoAcademy — Evidence-Grounded AI Mentor for Evolutionary Algorithms
 
-> **Status: INITIAL SCAFFOLD**
->
-> This repository contains the architectural foundation, interfaces, domain data models, configuration, documentation, and testing harness for the **Evolutionary Algorithm Mentor Surrogate**.
->
-> **No AI models, retrieval mechanisms, embeddings, prompt generation, LLM calls, or business logic are implemented yet.** All intelligence and algorithms will be implemented systematically in subsequent phases.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python: 3.12+](https://img.shields.io/badge/Python-3.12%2B-blue.svg)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](https://fastapi.tiangolo.com/)
+[![Next.js: 14](https://img.shields.io/badge/Next.js-14%20(App%20Router)-black.svg)](https://nextjs.org/)
+[![Model: Qwen3 8B](https://img.shields.io/badge/Model-Qwen3%208B%20(Ollama)-orange.svg)](https://ollama.com/)
+[![Tests: 364 Passing](https://img.shields.io/badge/Tests-364%20Passing%20(100%25)-brightgreen.svg)]()
 
----
-
-## 1. Project Purpose
-
-The **Evolutionary Algorithm Mentor Surrogate** is a research-oriented AI mentoring system specialized in the field of **Evolutionary Computation (EC)**.
-
-Unlike conventional RAG chatbots that mechanically regurgitate documentation or immediately dump unguided code snippets, this system acts as a **true academic and technical mentor**:
-
-1. **Understands Learner Intent**: Differentiates between conceptual questions, applicability queries, and procedural problems.
-2. **Grounded in Verified Literature**: Relies exclusively on validated textbooks, peer-reviewed journals (IEEE TEVC, ECJ), conference proceedings (GECCO, CEC, PPSN), and benchmark archives (BBOB/COCO).
-3. **Pedagogical Structure**: Enforces disciplined teaching strategies (definition -> intuition -> example for concepts; problem formulation -> representation -> fitness -> operators for procedural guidance).
-4. **Resists Code Dumping**: Prioritizes guiding learners through problem formulation and fitness landscape analysis before presenting minimal, targeted code.
-5. **Multi-Stage Guardrails**: Subject to factual verification, pedagogical behavior checks, and code safety guardrails before responses are returned.
-6. **Provider Agnostic**: Operates independently of any single proprietary model provider or vector database vendor.
+> **EvoAcademy** is a specialized, research-grade AI mentor for **Evolutionary Computation (EC)** and **Evolutionary Algorithms (EAs)**.
+> Grounded in 17 textbook chapters and recent GECCO 2025 literature, EvoAcademy uses hybrid dense-sparse retrieval (ChromaDB + BM25), multi-stage guardrails (No Free Lunch checks, Python AST validation), local open-weights inference (Qwen3 8B via Ollama), and an interactive dual-pane Next.js workspace with clickable Socratic inquiries and guided action steps.
 
 ---
 
-## 2. Intent Taxonomy
+## 🌟 Why EvoAcademy?
 
-For the initial release, the mentor addresses three foundational question classes:
+Generic LLMs frequently fail when teaching evolutionary computation:
+1. **The Turnkey Code Trap:** They dump complete Python code rather than teaching the underlying stochastic mechanisms, population dynamics, or selection pressure.
+2. **The "Silver Bullet" Fallacy:** They violate the **No Free Lunch theorem** by declaring an algorithm universally superior without evaluating fitness landscape topology.
+3. **Hallucinated Citations:** They invent papers, author names, and non-existent mathematical schemata.
 
-- **`WHAT_IS`**: Conceptual definitions, mechanisms, theoretical foundations, and intuitive examples.
-- **`CAN_I_USE`**: Applicability analysis, fitness landscape suitability (ruggedness, modality, epistasis), constraints, and alternative algorithms.
-- **`HOW_TO`**: Step-by-step mentoring on formulating an optimization problem into an evolutionary algorithm (representation, fitness function, selection, variation operators, pseudocode).
-
-### Planned Future Intents
-Room has been reserved in the domain models for expanded intent classes:
-- `WHY`: Deep theoretical rationale and convergence proof context.
-- `COMPARE`: Rigorous comparative analysis across evolutionary paradigms.
-- `DEBUG`: Diagnosis of premature convergence, genetic drift, or bloat.
-- `RESEARCH`: Ingestion and synthesis of recent conference/journal publications.
-- `MATHEMATICAL`: Formal schema theorems, Markov chains, runtime analysis.
-- `IMPLEMENTATION`: Idiomatic vectorization, parallelization, and data structures.
-- `PAPER_EXPLANATION`: Socratic walkthroughs of seminal literature papers.
+**EvoAcademy enforces genuine pedagogical scaffolding:**
+- **4 Structured Teaching Modes:** Conceptual (`WHAT_IS`), Applicability (`CAN_I_USE`), Procedural (`HOW_TO`), and Code Diagnostics (`CODE_HELP`).
+- **Hybrid Dense-Sparse RAG:** Fuses ChromaDB dense vector search (`all-MiniLM-L6-v2`) and BM25Okapi lexical matching via Reciprocal Rank Fusion (RRF).
+- **Evidence Sufficiency Scoring:** Evaluates retrieved evidence into `STRONG`, `PARTIAL`, or `NONE` before generation, refusing to fabricate claims when evidence is absent.
+- **Interactive Socratic Inquiries & Action Steps:** Clickable inquiry buttons and action steps that transform into natural follow-up questions without auto-submitting.
+- **Zero Cloud API Leakage:** Operates purely locally on your workstation via Ollama open-weights models.
 
 ---
 
-## 3. Repository Structure
+## 🏗️ Architecture Overview
 
-evolutionary-mentor/
-├── backend/
-│   ├── app/
-│   │   ├── api/                        # FastAPI route handlers & schemas
-│   │   ├── core/                       # Configuration, logging, domain exceptions
-│   │   ├── evaluation/                 # Metrics and benchmark runner
-│   │   ├── guardrails/                 # Factual, pedagogical, code verification
-│   │   ├── knowledge/                  # Retrieval, vector store, source manager
-│   │   ├── llm/                        # Provider-agnostic abstractions & factory
-│   │   ├── mentor/                     # Policies (WhatIs, CanIUse, HowTo)
-│   │   ├── models/                     # Strongly-typed domain models
-│   │   ├── router/                     # Intent classification interface
-│   │   └── services/                   # Central orchestration (MentorService)
-│   │
-│   ├── tests/
-│   │   ├── unit/                       # Isolated unit tests
-│   │   ├── integration/                # Pipeline integration tests
-│   │   └── evaluation/                 # Benchmark schema tests
-│   │
-│   ├── requirements.txt                # Backend dependencies (FastAPI, Pydantic, etc.)
-│   └── pyproject.toml                  # Packaging and pytest configuration
-│
-├── frontend/
-│   ├── app/                            # Next.js App Router (layout, page)
-│   ├── components/
-│   │   ├── chat/                       # Chat window & message feed
-│   │   ├── response/                   # Structured mentor response sections
-│   │   ├── citations/                  # Verifiable citation badges
-│   │   ├── code/                       # Syntax-highlighted code with copy
-│   │   └── ui/                         # Reusable UI primitives
-│   ├── lib/                            # API client & utilities
-│   ├── hooks/                          # Custom React hooks
-│   ├── types/                          # TypeScript API contract interfaces
-│   ├── public/                         # Static assets
-│   ├── package.json                    # Next.js, React, Tailwind dependencies
-│   └── tsconfig.json                   # TypeScript configuration
-│
-├── knowledge_base/                     # Curated evolutionary computation literature
-│   ├── fundamentals/                   # Core principles, terminology
-│   ├── algorithms/                     # GA, ES, EP, DE, GP, CMA-ES, PSO, ACO
-│   ├── operators/                      # Selection, crossover, mutation, repair
-│   ├── optimization/                   # Single, multi-objective, constrained
-│   ├── applications/                   # Domain-specific formulations
-│   ├── theory/                         # Schema theorem, No Free Lunch, landscapes
-│   ├── research/
-│   │   ├── papers/                     # Ingested PDF/LaTeX papers
-│   │   ├── surveys/                    # State-of-the-art surveys
-│   │   └── benchmarks/                 # CEC/BBOB benchmark specs
-│   └── metadata/                       # Source catalogs and BibTeX entries
-│
-├── data/                               # Data storage (excluded from git)
-│   ├── raw/
-│   ├── processed/
-│   └── external/
-│
-├── prompts/                            # Structured prompt templates
-│   ├── system/
-│   ├── intent/
-│   ├── mentor/
-│   ├── guardrails/
-│   └── evaluation/
-│
-├── evaluation/                         # Evaluation artifacts & test sets
-│   ├── datasets/                       # Benchmark queries (questions.json)
-│   ├── expected_behaviour/             # Ground truth outputs
-│   ├── results/                        # Raw evaluation outputs
-│   └── reports/                        # Consolidated evaluation reports
-│
-├── scripts/                            # Operational CLI utilities
-│   ├── ingest.py                       # Knowledge ingestion runner (placeholder)
-│   ├── evaluate.py                     # Evaluation benchmark runner (placeholder)
-│   └── run_dev.py                      # Local development runtime launcher
-│
-├── docs/                               # Comprehensive specifications
-│   ├── architecture.md
-│   ├── api_contract.md
-│   ├── mentor_behaviour.md
-│   ├── question_taxonomy.md
-│   ├── knowledge_architecture.md
-│   ├── evaluation_strategy.md
-│   └── roadmap.md
-│
-├── notebooks/                          # Research & prototyping notebooks
-│   └── README.md
-│
-├── .env.example                        # Provider-agnostic environment variable template
-├── .gitignore                          # Git exclusions for Python, Node, data, caches
-├── README.md                           # Project documentation & current status
-└── LICENSE                             # MIT License
+```mermaid
+graph TB
+    subgraph Presentation["Presentation Tier (Next.js 14 / TypeScript)"]
+        UI[Dual-Pane Web Workspace]
+        Sidebar[Conversation Thread Sidebar]
+        Composer[Controlled Question Composer]
+        Drawer[Provenance Citation Drawer]
+    end
+
+    subgraph Service["Application & API Gateway Tier (FastAPI / Python 3.12)"]
+        API[FastAPI Gateway /api/v1/ask]
+        Health[Health Telemetry /api/v1/health]
+        Router[Intent Classifier]
+        Assessor[Evidence Sufficiency Assessor]
+        Guardrails[Guardrail Suite: NFL & AST Validator]
+        CitationMgr[Citation Manager]
+    end
+
+    subgraph Knowledge["Knowledge & Retrieval Tier"]
+        Chroma[(ChromaDB Dense Vector Store)]
+        BM25[(BM25Okapi Sparse Inverted Index)]
+        Fusion[Reciprocal Rank Fusion RRF k=60]
+    end
+
+    subgraph Inference["Local Model Inference (Ollama)"]
+        Ollama[[Local Ollama Daemon qwen3:8b]]
+        Mock[[Deterministic Baseline Surrogate]]
+    end
+
+    UI --> API
+    Composer --> API
+    Sidebar --> API
+    API --> Router
+    Router --> Fusion
+    Fusion --> Chroma
+    Fusion --> BM25
+    Fusion --> Assessor
+    Assessor --> Ollama
+    Assessor -.-> Mock
+    Ollama --> Guardrails
+    Mock --> Guardrails
+    Guardrails --> CitationMgr
+    CitationMgr --> Drawer
+```
 
 ---
 
-## 4. Components NOT Yet Implemented (Explicit List)
-
-As this is the initial project scaffold, the following components are **intentionally unimplemented**:
-
-- ❌ **No RAG retrieval logic** (vector search, BM25, re-ranking).
-- ❌ **No embedding generation or vector database connections**.
-- ❌ **No LLM API calls or live model inferences**.
-- ❌ **No prompt template rendering**.
-- ❌ **No intent classification business logic**.
-- ❌ **No mentor response generation or surrogate modeling**.
-- ❌ **No guardrail enforcement or code execution sandbox**.
-- ❌ **No evaluation metric scoring or automated grading**.
-- ❌ **No model training, fine-tuning, or surrogate regression**.
-- ❌ **No web crawlers or automatic paper scrapers**.
-- ❌ **No web frontend or UI components**.
-
-All classes and functions representing these subsystems contain typed interfaces, docstrings, and `raise NotImplementedError`.
-
----
-
-## 5. Setup & Development Instructions
+## 🚀 Quick Start Guide
 
 ### Prerequisites
-- Python 3.10+ (tested with Python 3.12)
-- Git
+- **Python 3.12+**
+- **Node.js 18+ & npm**
+- **Ollama** installed ([ollama.com](https://ollama.com))
 
-### Installation
+### 1. Clone & Set Up Backend
+```bash
+git clone https://github.com/someshbharathwaj-ops/EvoAcademy.git
+cd EvoAcademy
 
-1. **Clone repository**:
-   ```bash
-   git clone https://github.com/someshbharathwaj-ops/EvoAcademy.git
-   cd EvoAcademy
-   ```
+# Create and activate virtual environment
+python -m venv .venv
+# Windows (PowerShell):
+.venv\Scripts\Activate.ps1
+# Linux / macOS:
+source .venv/bin/activate
 
-2. **Create and activate a virtual environment**:
-   ```bash
-   python -m venv .venv
+# Install dependencies
+pip install -r backend/requirements.txt
+```
 
-   # On Windows (PowerShell):
-   .venv\Scripts\Activate.ps1
+### 2. Pull Qwen3 8B via Ollama
+```bash
+# Ensure Ollama daemon is running, then pull the target model
+ollama pull qwen3:8b
+```
 
-   # On Linux / macOS:
-   source .venv/bin/activate
-   ```
+### 3. Ingest Knowledge Assets
+```bash
+# Ingest 17 textbook chapters and 3 GECCO 2025 papers into ChromaDB & BM25
+python scripts/ingest.py
+```
 
-3. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 4. Install Frontend Dependencies
+```bash
+cd frontend
+npm install
+cd ..
+```
 
-4. **Configure environment**:
-   ```bash
-   cp .env.example .env
-   ```
-   *(Note: No real API keys are required for the initial scaffold).*
+### 5. Launch EvoAcademy Locally
 
-5. **Run the test suite**:
-   ```bash
-   pytest
-   ```
+**Terminal 1 (FastAPI Backend):**
+```bash
+$env:PYTHONPATH='backend'; python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000 --reload
+```
+*Backend runs on: `http://127.0.0.1:8000` (API Docs: `http://127.0.0.1:8000/docs`)*
 
-6. **Execute application entrypoint**:
-   ```bash
-   python -m app.main
-   ```
+**Terminal 2 (Next.js Frontend):**
+```bash
+npm --prefix frontend run dev
+```
+*Frontend runs on: `http://localhost:3000`*
 
 ---
 
-## 6. Development Philosophy
+## 🧪 Comprehensive Verification Suite
 
-- **Typed & Explicit**: Python type hints and Pydantic models are used across all boundaries.
-- **Dependency Injection**: The mentor orchestrator accepts components as parameters, allowing complete mockability in testing.
-- **Fail Fast & Safe**: Guardrails protect against factual hallucination and dangerous code execution.
-- **Documentation First**: Every phase is specified in `docs/` before implementation begins.
+EvoAcademy includes a 100% passing test suite across both frontend and backend:
+
+### Backend Tests (Pytest — 319 Tests)
+```bash
+$env:PYTHONPATH='backend'; python -m pytest backend/tests/unit backend/tests/integration
+```
+- **Coverage:** Unit tests for chunking, BM25, RRF fusion, evidence assessment, citation validation, adversarial cases, No Free Lunch compliance, and live local model inference.
+- **Pass Rate:** 319 passed, 1 skipped (0 failed).
+
+### Frontend Tests (Vitest — 45 Tests)
+```bash
+npm --prefix frontend test -- --run
+```
+- **Coverage:** Clickable Socratic inquiry populating, Guided Action Step question transformations, keyboard activation (Enter/Space), sidebar thread isolation, and citation drawer page rendering.
+- **Pass Rate:** 45 passed across 6 test suites (100% pass rate).
 
 ---
 
-## 7. Roadmap Summary
+## 📚 Complete Project Documentation
 
-- **Phase 0**: Repository scaffold, contracts, domain models, tests *(Current)*
-- **Phase 1**: Question classification & query routing
-- **Phase 2**: Knowledge architecture & ingestion pipeline
-- **Phase 3**: Mentor engine & pedagogical policies
-- **Phase 4**: Factual, pedagogical, and code guardrails
-- **Phase 5**: Evaluation benchmarks & metrics
-- **Phase 6**: Continuous knowledge updates (GECCO/CEC paper ingestion)
-- **Phase 7**: Learner state adaptation & contextual mentoring
-- **Phase 8**: Research benchmarking and publication
+| Document | Focus & Description |
+| :--- | :--- |
+| [`docs/PROJECT_OVERVIEW.md`](docs/PROJECT_OVERVIEW.md) | Educational purpose, target learners, question taxonomy, and system milestones. |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Component responsibilities, detailed sequence diagrams, and dataflow specifications. |
+| [`docs/BACKEND_GUIDE.md`](docs/BACKEND_GUIDE.md) | FastAPI routing, `MentorOrchestrator`, generator interfaces, and error taxonomy. |
+| [`docs/FRONTEND_GUIDE.md`](docs/FRONTEND_GUIDE.md) | Next.js 14 App Router, component tree, controlled state flow, and styling. |
+| [`docs/KNOWLEDGE_BASE_AND_RAG.md`](docs/KNOWLEDGE_BASE_AND_RAG.md) | Ingestion pipeline, MarkdownChunker, dense-sparse hybrid retrieval, and RRF. |
+| [`docs/MODEL_AND_PROMPTS.md`](docs/MODEL_AND_PROMPTS.md) | Ollama Qwen3 8B setup, untrusted reference framing, and JSON schemas. |
+| [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md) | Endpoint specifications, Pydantic schemas, and request/response examples. |
+| [`docs/TESTING_AND_EVALUATION.md`](docs/TESTING_AND_EVALUATION.md) | Pytest & Vitest harnesses, gold datasets, and quantitative benchmark metrics. |
+| [`docs/SETUP_AND_TROUBLESHOOTING.md`](docs/SETUP_AND_TROUBLESHOOTING.md) | Installation instructions, environment configs, and verified bug solutions. |
+| [`docs/DEVELOPMENT_GUIDE.md`](docs/DEVELOPMENT_GUIDE.md) | Developer standards, adding new literature, and extending intent classifiers. |
+| [`docs/SECURITY_AND_LIMITATIONS.md`](docs/SECURITY_AND_LIMITATIONS.md) | Threat modeling, indirect prompt injection defense, and AST safety. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Contribution guidelines, branching rules, and Conventional Commit standards. |
 
-See [docs/roadmap.md](file:///c:/Users/SOMESH%20BHARATHWAJ/Documents/EvoACADEMY/EvoAcademy/docs/roadmap.md) for full phase specifications.
+---
+
+## 🔒 Security & Privacy
+
+- **Local Execution:** All model inference runs locally via Ollama. No user inquiries or literature text are shared with third-party commercial cloud APIs.
+- **Indirect Prompt Injection Defense:** All retrieved knowledge chunks are wrapped in explicit untrusted delimiters with anti-override instructions.
+- **Non-Executing Static AST Analysis:** Generated Python snippets are validated strictly via Python's `ast.parse()`. No untrusted code is ever executed via `eval()` or `exec()`.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.

@@ -91,3 +91,53 @@ metadata:
 ## 4. Grounding and Verifiable Citations
 
 Retrieved chunks are passed along with query prompts to enable deterministic attribution. Responses include structured `Citation` references indicating exact source IDs, chunks, and confidence levels, allowing both automated guardrails and human learners to verify claims directly against authoritative literature.
+
+---
+
+## 5. Phase 7: Hybrid Retrieval Architecture (Dense + BM25 + RRF)
+
+To accurately retrieve educational knowledge involving exact algorithm acronyms (e.g. `(1+1)-ES`, `NSGA-II`, `CMA-ES`, `SPEA2`), operators (`SBX`, `PMX`), equations, and rules (`1/5th rule`), EvoAcademy implements hybrid retrieval combining dense vector similarity with lexical BM25 search via Reciprocal Rank Fusion.
+
+### 5.1 Architecture & Query Flow
+```
+User Query
+    │
+    ▼
+Query Validation & Normalization
+    ├──► Dense Retrieval (ChromaDB + SentenceTransformers / MiniLM) ──► Top-K Dense Candidates
+    └──► Sparse Retrieval (BM25Okapi + ECBM25Tokenizer)            ──► Top-K BM25 Candidates
+                               │
+                               ▼
+            Reciprocal Rank Fusion (RRF)
+                RRF(d) = Σ (w_r / (k + rank_r(d)))
+                               │
+                               ▼
+        Deduplication, Score Normalization, Tie-Breaking
+                               │
+                               ▼
+            Evidence Assessment (EvidenceAssessor)
+                               │
+                               ▼
+              Mentor Pipeline & Guardrail Suite
+```
+
+### 5.2 Evolutionary Computation BM25 Tokenizer
+Standard NLP tokenizers indiscriminately strip punctuation and split technical identifiers, turning `(1+1)-ES` into `["1", "1", "es"]` and deleting `1/5th`. `ECBM25Tokenizer` utilizes targeted regex matching to preserve:
+- Parenthesized algorithms: `(1+1)-ES`, `(μ/μ_I, λ)-CMA-ES`
+- Hyphenated technical acronyms: `NSGA-II`, `CMA-ES`, `SPEA2`
+- Fractional heuristics and rules: `1/5th rule`
+- Benchmark landscapes: `Rastrigin`, `Ackley`, `OneMax`, `Griewank`
+- Recombination operators: `SBX`, `PMX`, `OX`, `CX`
+
+### 5.3 Reciprocal Rank Fusion Formula
+For document $d$ across retrieval lists $R = \{\text{dense}, \text{bm25}\}$:
+$$\operatorname{RRF}(d) = \sum_{r \in R} \frac{w_r}{k + \operatorname{rank}_r(d)}$$
+- $k$: Configurable smoothing constant (default: `60`)
+- $w_r$: Constituent weight (default: `1.0` for dense, `1.0` for BM25)
+- Rank tie-breaking: `(-rrf_score, min_rank, chunk_id)`
+
+### 5.4 Index Lifecycle & CLI
+- **Ingestion & Sync**: `python scripts/ingest.py --rebuild-bm25` extracts Markdown chunks, embeds into ChromaDB, and updates `data/bm25/bm25_index.json`.
+- **Search CLI**: `python scripts/search_knowledge.py "query" --mode [hybrid|dense|bm25]`
+- **Evaluation**: `python scripts/evaluate_retrieval.py` benchmarks Recall@k, Precision@k, MRR, and Latency.
+
