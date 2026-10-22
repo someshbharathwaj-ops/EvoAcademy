@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -14,6 +14,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#f8fafc",
+};
+
 export const metadata: Metadata = {
   title: "EvoAcademy — Evidence-Grounded Evolutionary Algorithms Mentor",
   description:
@@ -27,6 +32,10 @@ export const metadata: Metadata = {
     "Academic Mentor",
     "Optimization",
   ],
+  other: {
+    "color-scheme": "light",
+    "darkreader-lock": "true",
+  },
 };
 
 export default function RootLayout({

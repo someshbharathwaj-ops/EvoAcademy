@@ -423,7 +423,8 @@ export default function Home() {
 
           {/* Initial Empty State Hero when active dialogue has no messages */}
           {messages.length === 0 ? (
-            <div className="flex-1 overflow-y-auto px-4 lg:px-8 py-6 flex flex-col justify-center">
+            <div className="flex-1 overflow-y-auto px-4 lg:px-8 py-4 flex flex-col">
+              <div className="my-auto space-y-4">
               {/* Hero Domain Intro */}
               <div className="text-center max-w-2xl mx-auto my-3 space-y-2">
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
@@ -450,6 +451,7 @@ export default function Home() {
 
               {/* Clickable Example Inquiry Prompts */}
               <ExamplePrompts onSelectPrompt={handleAskQuestion} />
+              </div>
             </div>
           ) : (
             /* Multi-Turn Conversation Thread */

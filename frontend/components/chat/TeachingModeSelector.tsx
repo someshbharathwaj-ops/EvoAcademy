@@ -88,10 +88,10 @@ export const TeachingModeSelector: React.FC<TeachingModeSelectorProps> = ({
               onClick={() => onSelectTemplateIntent && onSelectTemplateIntent(mode.id)}
               className={`flex flex-col text-left p-2.5 rounded-md border transition-colors duration-150 relative ${
                 isDetected
-                  ? "bg-blue-50/50 border-blue-400 ring-1 ring-blue-400"
+                  ? "bg-blue-50 border-blue-400 ring-1 ring-blue-400"
                   : isSelected
-                  ? "bg-blue-50/30 border-blue-300"
-                  : "bg-slate-50/50 border-slate-200 hover:border-slate-300 hover:bg-slate-100/60"
+                  ? "bg-blue-50 border-blue-300"
+                  : "bg-slate-50 border-slate-200 hover:border-slate-300 hover:bg-slate-100"
               }`}
               type="button"
             >
