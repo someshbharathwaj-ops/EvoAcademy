@@ -631,7 +631,7 @@ class OllamaResponseGenerator(BaseResponseGenerator):
         model: str = "qwen3:8b",
         temperature: float = 0.2,
         max_tokens: int = 2048,
-        timeout_seconds: float = 60.0,
+        timeout_seconds: float = 180.0,
         retry_attempts: int = 2,
         retry_backoff_factor: float = 1.5,
         http_client: Optional[Callable[[urllib.request.Request, float], bytes]] = None,
