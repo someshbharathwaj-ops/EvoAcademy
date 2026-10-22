@@ -23,6 +23,8 @@ test_queries = [
     ("Textbook Algorithm", "Rechenberg 1/5 success rule step size mutation adaptation", IntentType.HOW_TO),
     ("Technical Identifier / Equation", "Holland schema theorem order defining length", IntentType.WHAT_IS),
     ("GECCO Paper Topic", "evaluation time bias asynchronous parallel evolutionary algorithms", IntentType.WHAT_IS),
+    ("Standalone IEEE Paper", "Airspace sectoring graph partitioning aircraft control workload", IntentType.HOW_TO),
+    ("InTech Research Chapter", "Quantum-inspired differential evolutionary algorithm permutative scheduling", IntentType.WHAT_IS),
     ("Absent / Out of Scope", "How to bake a chocolate chip sourdough bread recipe", IntentType.OUT_OF_SCOPE)
 ]
 
@@ -44,4 +46,5 @@ for label, query, intent in test_queries:
         print(f"      Section: {c.section_path} | Page: {p_start}")
         print(f"      Scores -> dense={dense_s}, bm25={bm25_s}, rrf={rrf_s}")
         snippet = c.content[:130].replace("\n", " ").strip()
-        print(f"      Content: {snippet}...")
+        safe_snippet = snippet.encode("ascii", errors="replace").decode("ascii")
+        print(f"      Content: {safe_snippet}...")

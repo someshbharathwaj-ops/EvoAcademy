@@ -352,10 +352,255 @@ tags:
     return extracted_records
 
 
+def extract_standalone_papers(raw_dir: Path, output_dir: Path) -> list[dict]:
+    """Extracts standalone peer-reviewed research papers from data/raw/."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    standalone_meta = [
+        {
+            "pdf_name": "1805.11014v1.pdf",
+            "source_id": "corne_lones_2018_ea_tutorial",
+            "title": "Evolutionary Algorithms: A Tutorial",
+            "authors": ["David W. Corne", "Michael A. Lones"],
+            "publication_year": 2018,
+            "publisher_or_journal": "arXiv:1805.11014",
+            "tags": ["evolutionary-algorithms", "tutorial", "metaheuristics", "genetic-algorithms"],
+            "slug": "corne_lones_2018_ea_tutorial",
+        },
+        {
+            "pdf_name": "Airspace_sectoring_by_evolutionary_computation.pdf",
+            "source_id": "delahaye_1998_airspace_sectoring",
+            "title": "Airspace Sectoring by Evolutionary Computation",
+            "authors": ["Daniel Delahaye", "Marc Schoenauer", "Jean-Marc Alliot"],
+            "publication_year": 1998,
+            "publisher_or_journal": "IEEE International Conference on Evolutionary Computation Proceedings (ICEC '98)",
+            "tags": ["airspace-sectoring", "graph-partitioning", "combinatorial-optimization", "air-traffic-management"],
+            "slug": "delahaye_1998_airspace_sectoring",
+        },
+        {
+            "pdf_name": "Slowik-Kwasnicka2020_Article_EvolutionaryAlgorithmsAndTheir.pdf",
+            "source_id": "slowik_kwasnicka_2020_ea_engineering_applications",
+            "title": "Evolutionary Algorithms and Their Applications to Engineering Problems",
+            "authors": ["Adam Slowik", "Halina Kwasnicka"],
+            "publication_year": 2020,
+            "publisher_or_journal": "Neural Computing and Applications",
+            "doi": "10.1007/s00521-020-04832-8",
+            "tags": ["engineering-applications", "genetic-algorithms", "differential-evolution", "genetic-programming", "survey"],
+            "slug": "slowik_kwasnicka_2020_ea_engineering_applications",
+        },
+        {
+            "pdf_name": "Tettamanzi2005-up6-3.pdf",
+            "source_id": "tettamanzi_2005_ea_concepts_applications",
+            "title": "Evolutionary Algorithms: Concepts and Applications",
+            "authors": ["Andrea G. B. Tettamanzi"],
+            "publication_year": 2005,
+            "publisher_or_journal": "UPGRADE: The European Journal for the Informatics Professional",
+            "tags": ["evolutionary-computation", "concepts-and-applications", "metaheuristics"],
+            "slug": "tettamanzi_2005_ea_concepts_applications",
+        },
+    ]
+
+    print(f"\nExtracting {len(standalone_meta)} standalone research papers from '{raw_dir.name}'...")
+    extracted_records = []
+
+    for item in standalone_meta:
+        pdf_path = raw_dir / item["pdf_name"]
+        if not pdf_path.exists():
+            print(f"  Warning: {item['pdf_name']} not found, skipping.")
+            continue
+
+        doc = fitz.open(pdf_path)
+        out_file = output_dir / f"{item['source_id']}.md"
+        body_lines = []
+        pages_extracted = 0
+
+        for p_idx in range(len(doc)):
+            page_text = doc[p_idx].get_text()
+            cleaned = clean_extracted_text(page_text)
+            if len(cleaned.strip()) < 40:
+                continue
+
+            pages_extracted += 1
+            body_lines.append(f"\n<!-- Page {p_idx+1} -->\n")
+            body_lines.append(cleaned)
+
+        raw_content = "\n".join(body_lines)
+        p_hash = hashlib.sha256(raw_content.encode("utf-8")).hexdigest()
+
+        authors_yaml = "\n".join([f'  - "{a}"' for a in item["authors"]])
+        tags_yaml = "\n".join([f'  - "{t}"' for t in item["tags"]])
+        doi_line = f'doi: "{item["doi"]}"\n' if "doi" in item else ""
+
+        frontmatter = f"""---
+source_id: {item['source_id']}
+title: "{item['title']}"
+publisher_or_journal: "{item['publisher_or_journal']}"
+publication_year: {item['publication_year']}
+source_type: "RESEARCH_PAPER"
+authors:
+{authors_yaml}
+page_start: 1
+page_end: {len(doc)}
+{doi_line}license: "Academic Educational Fair Use"
+content_hash: "{p_hash}"
+tags:
+{tags_yaml}
+---
+
+# {item['title']}
+
+"""
+        full_md = frontmatter + raw_content.strip() + "\n"
+        with open(out_file, "w", encoding="utf-8") as f:
+            f.write(full_md)
+
+        extracted_records.append({
+            "source_id": item["source_id"],
+            "title": item["title"],
+            "filename": str(out_file.relative_to(REPO_ROOT)),
+            "page_start": 1,
+            "page_end": len(doc),
+            "page_count": len(doc),
+            "pages_extracted": pages_extracted,
+            "file_size": len(full_md),
+            "content_hash": p_hash,
+            "status": "extracted",
+        })
+        print(f"  Extracted Paper: '{item['title'][:50]}...' ({pages_extracted} pages) -> {out_file.name}")
+
+    return extracted_records
+
+
+def extract_intech_book(intech_path: Path, output_dir: Path) -> list[dict]:
+    """Extracts all 29 research chapters from the InTech edited volume."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    doc = fitz.open(intech_path)
+    toc = doc.get_toc()
+
+    chaps = []
+    for level, title, page in toc:
+        if "_" in title:
+            parts = title.split("_", 1)
+            if parts[0].isdigit():
+                chaps.append({"num": int(parts[0]), "title": parts[1].strip(), "page": page})
+
+    print(f"\nExtracting {len(chaps)} research chapters from InTech book '{intech_path.name}'...")
+    extracted_records = []
+
+    for i in range(len(chaps)):
+        ch_num = chaps[i]["num"]
+        ch_title = chaps[i]["title"]
+        start_p = chaps[i]["page"]
+        end_p = chaps[i + 1]["page"] - 1 if i + 1 < len(chaps) else len(doc)
+
+        slug = re.sub(r"[^a-z0-9]+", "_", ch_title.lower()).strip("_")[:40]
+        filename = f"intech_ea_2011_ch{ch_num:02d}_{slug}.md"
+        out_file = output_dir / filename
+        source_id = f"intech_ea_2011_ch{ch_num:02d}"
+
+        # Inspect first page for author names
+        first_page_text = clean_extracted_text(doc[start_p - 1].get_text())
+        first_lines = [l.strip() for l in first_page_text.split("\n") if l.strip()]
+
+        # Heuristic author extraction from title block
+        authors = ["Eisuke Kita (Ed.)"]
+        if len(first_lines) >= 2:
+            # Often line 1 or 2 is author names
+            candidate = first_lines[1] if first_lines[0].isdigit() or "hybridization" in first_lines[0].lower() or len(first_lines[0]) > 20 else first_lines[0]
+            if any(term in candidate.lower() for term in ["university", "department", "introduction", "abstract", "institute"]):
+                if len(first_lines) >= 3 and not any(term in first_lines[2].lower() for term in ["university", "department"]):
+                    candidate = first_lines[2]
+            # If candidate doesn't look like an institution or section header
+            if not any(term in candidate.lower() for term in ["department", "university", "school", "faculty", "abstract", "introduction"]):
+                # Clean footnote numbers like 'Tang1,2, Yuan2'
+                cleaned_author = re.sub(r"[\d,]+", "", candidate).strip()
+                if cleaned_author:
+                    authors = [a.strip() for a in re.split(r",| and ", cleaned_author) if a.strip()]
+
+        body_lines = []
+        pages_extracted = 0
+
+        for p_num in range(start_p, end_p + 1):
+            pdf_idx = p_num - 1
+            if pdf_idx >= len(doc):
+                break
+            page_text = doc[pdf_idx].get_text()
+            cleaned = clean_extracted_text(page_text)
+            if len(cleaned.strip()) < 40:
+                continue
+
+            pages_extracted += 1
+            body_lines.append(f"\n<!-- Page {p_num} -->\n")
+
+            # Filter running headers
+            lines = cleaned.split("\n")
+            filtered = []
+            for line in lines:
+                l_s = line.strip()
+                if l_s.isdigit() and len(l_s) <= 3:
+                    continue
+                if "Evolutionary Algorithms" == l_s:
+                    continue
+                filtered.append(line)
+            body_lines.append("\n".join(filtered))
+
+        raw_content = "\n".join(body_lines)
+        ch_hash = hashlib.sha256(raw_content.encode("utf-8")).hexdigest()
+
+        authors_yaml = "\n".join([f'  - "{a}"' for a in authors[:4]])
+
+        frontmatter = f"""---
+source_id: {source_id}
+title: "Evolutionary Algorithms (InTech) - Chapter {ch_num}: {ch_title}"
+book_title: "Evolutionary Algorithms"
+editor: "Eisuke Kita"
+publisher_or_journal: "InTech Open Access"
+publication_year: 2011
+source_type: "RESEARCH_PAPER"
+chapter_number: {ch_num}
+authors:
+{authors_yaml}
+page_start: {start_p}
+page_end: {end_p}
+isbn: "978-953-307-171-8"
+doi: "10.5772/612"
+license: "Creative Commons Attribution 3.0 (CC BY 3.0)"
+content_hash: "{ch_hash}"
+tags:
+  - "evolutionary-algorithms"
+  - "intech-research"
+  - "{slug[:25]}"
+---
+
+# Chapter {ch_num}: {ch_title}
+
+"""
+        full_md = frontmatter + raw_content.strip() + "\n"
+        with open(out_file, "w", encoding="utf-8") as f:
+            f.write(full_md)
+
+        extracted_records.append({
+            "source_id": source_id,
+            "title": f"Evolutionary Algorithms (InTech) - Chapter {ch_num}: {ch_title}",
+            "filename": str(out_file.relative_to(REPO_ROOT)),
+            "chapter": ch_num,
+            "page_start": start_p,
+            "page_end": end_p,
+            "page_count": (end_p - start_p + 1),
+            "pages_extracted": pages_extracted,
+            "file_size": len(full_md),
+            "content_hash": ch_hash,
+            "status": "extracted",
+        })
+        print(f"  Extracted InTech Ch {ch_num:02d}: '{ch_title[:45]}...' ({pages_extracted} pages) -> {filename}")
+
+    return extracted_records
+
+
 def main():
     raw_dir = REPO_ROOT / "data" / "raw"
     book_file = raw_dir / "book.pdf"
     gecco_file = raw_dir / "gecko.pdf"
+    intech_file = raw_dir / "Evolutionary_Algorithms.pdf"
 
     if not book_file.exists():
         print(f"Error: book.pdf not found at {book_file}", file=sys.stderr)
@@ -366,17 +611,24 @@ def main():
 
     textbook_out = REPO_ROOT / "knowledge_base" / "textbook"
     papers_out = REPO_ROOT / "knowledge_base" / "papers"
+    research_out = REPO_ROOT / "knowledge_base" / "research" / "papers"
 
     print("==================================================")
     print("      EvoAcademy Raw Document Extraction Pipeline  ")
     print("==================================================")
-    print(f"Raw Directory:       {raw_dir}")
+    print(f"Raw Directory:        {raw_dir}")
     print(f"Textbook Destination: {textbook_out}")
-    print(f"Papers Destination:   {papers_out}")
+    print(f"Papers Destination:    {papers_out}")
+    print(f"Research Destination:  {research_out}")
     print("--------------------------------------------------")
 
     book_records = extract_book(book_file, textbook_out)
     gecco_records = extract_gecco_papers(gecco_file, papers_out)
+    standalone_records = extract_standalone_papers(raw_dir, papers_out)
+    
+    intech_records = []
+    if intech_file.exists():
+        intech_records = extract_intech_book(intech_file, research_out)
 
     # Save manifest of raw extractions
     manifest_path = REPO_ROOT / "knowledge_base" / "metadata" / "raw_extraction_manifest.json"
@@ -395,15 +647,29 @@ def main():
             "total_pdf_pages": 1676,
             "extracted_papers": gecco_records,
         },
+        "standalone_papers": {
+            "extracted_papers": standalone_records,
+        },
+        "intech_volume": {
+            "source_file": "data/raw/Evolutionary_Algorithms.pdf" if intech_file.exists() else None,
+            "sha256": compute_sha256(intech_file) if intech_file.exists() else None,
+            "total_pdf_pages": 596 if intech_file.exists() else 0,
+            "extracted_chapters": intech_records,
+        },
     }
 
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest_data, f, indent=2)
 
     print("\nExtraction manifest written to:", manifest_path)
-    print(f"Total textbook chapters extracted: {len(book_records)}")
-    print(f"Total research papers extracted:    {len(gecco_records)}")
+    print(f"Total textbook chapters extracted:     {len(book_records)}")
+    print(f"Total GECCO papers extracted:          {len(gecco_records)}")
+    print(f"Total standalone papers extracted:     {len(standalone_records)}")
+    print(f"Total InTech volume chapters extracted:{len(intech_records)}")
+    total_docs = len(book_records) + len(gecco_records) + len(standalone_records) + len(intech_records)
+    print(f"Grand Total Extracted Documents:       {total_docs}")
 
 
 if __name__ == "__main__":
     main()
+
