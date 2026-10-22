@@ -51,7 +51,7 @@ export const QuestionComposer: React.FC<QuestionComposerProps> = ({
       textareaRef.current.style.height = "auto";
       textareaRef.current.style.height = `${Math.min(
         textareaRef.current.scrollHeight,
-        180
+        160
       )}px`;
     }
   }, [query]);
@@ -80,10 +80,10 @@ export const QuestionComposer: React.FC<QuestionComposerProps> = ({
   };
 
   return (
-    <div className="w-full bg-slate-950/80 border-t border-slate-800 p-3 sm:p-4 sticky bottom-0 z-20 backdrop-blur-md">
+    <div className="w-full bg-white/95 border-t border-slate-200 p-3 sm:p-4 sticky bottom-0 z-20 backdrop-blur-xs">
       <div className="max-w-4xl mx-auto">
         <form onSubmit={handleSubmit} className="relative">
-          <div className="flex flex-col bg-slate-900 border border-slate-700/80 focus-within:border-slate-500 rounded-2xl shadow-lg transition-all">
+          <div className="flex flex-col bg-white border border-slate-300 focus-within:border-blue-600 focus-within:ring-1 focus-within:ring-blue-600 rounded-lg shadow-xs transition-all">
             <textarea
               ref={textareaRef}
               value={query}
@@ -96,13 +96,13 @@ export const QuestionComposer: React.FC<QuestionComposerProps> = ({
               disabled={isLoading}
               rows={1}
               placeholder={placeholder}
-              className="w-full bg-transparent px-4 py-3.5 text-sm text-slate-100 placeholder-slate-500 resize-none focus:outline-none disabled:opacity-50 tracking-[-0.01em]"
+              className="w-full bg-transparent px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 resize-none focus:outline-none disabled:opacity-50"
               aria-label="Ask an Evolutionary Algorithms question"
             />
 
-            <div className="flex items-center justify-between px-3 py-2 border-t border-slate-800/80 bg-slate-950/40 rounded-b-2xl">
-              <span className="text-[11px] text-slate-500 hidden sm:inline tracking-[-0.01em]">
-                Press <kbd className="px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Enter</kbd> to inquire, <kbd className="px-1 py-0.5 rounded bg-slate-800 text-slate-400 font-mono text-[10px]">Shift+Enter</kbd> for newline
+            <div className="flex items-center justify-between px-3 py-1.5 border-t border-slate-100 bg-slate-50/80 rounded-b-lg">
+              <span className="text-[11px] text-slate-500 hidden sm:inline">
+                Press <kbd className="px-1 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono text-[10px]">Enter</kbd> to inquire, <kbd className="px-1 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-mono text-[10px]">Shift+Enter</kbd> for newline
               </span>
               <span className="text-[11px] text-slate-500 sm:hidden">
                 {query.length} chars
@@ -113,21 +113,21 @@ export const QuestionComposer: React.FC<QuestionComposerProps> = ({
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium border border-slate-300 transition-colors"
                     aria-label="Cancel active request"
                   >
-                    <Square className="h-3.5 w-3.5 text-amber-400" />
+                    <Square className="h-3 w-3 text-amber-600" />
                     <span>Stop</span>
                   </button>
                 ) : (
                   <button
                     type="submit"
                     disabled={isLoading || !query.trim()}
-                    className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-slate-100 hover:bg-white disabled:bg-slate-800 disabled:text-slate-600 text-slate-950 font-medium text-xs transition-all shadow-sm disabled:shadow-none"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 disabled:bg-slate-100 disabled:text-slate-400 text-white font-medium text-xs transition-colors shadow-xs disabled:shadow-none"
                     aria-label="Send query to EvoAcademy mentor"
                   >
                     <span>Inquire</span>
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-3 w-3" />
                   </button>
                 )}
               </div>
@@ -135,7 +135,7 @@ export const QuestionComposer: React.FC<QuestionComposerProps> = ({
           </div>
 
           {errorHint && (
-            <div className="flex items-center gap-1.5 mt-2 text-xs text-rose-400 animate-in fade-in">
+            <div className="flex items-center gap-1.5 mt-2 text-xs text-rose-600">
               <AlertCircle className="h-3.5 w-3.5" />
               <span>{errorHint}</span>
             </div>

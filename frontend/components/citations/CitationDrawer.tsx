@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Book, FileText, Copy, Check, ExternalLink, Bookmark } from "lucide-react";
+import { X, Book, FileText, Copy, Check } from "lucide-react";
 import { CitationResponse } from "@/types/mentor";
 import { formatPageProvenance } from "@/lib/utils";
 
@@ -42,19 +42,19 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150"
       role="dialog"
       aria-modal="true"
       aria-labelledby="citation-drawer-title"
     >
       <div
-        className="w-full max-w-lg bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+        className="w-full max-w-lg bg-white border border-slate-200 rounded-lg shadow-xl overflow-hidden flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-950/60">
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-lg bg-cyan-950 text-cyan-400 border border-cyan-800/60">
+            <div className="p-1.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
               {isTextbook ? (
                 <Book className="h-4 w-4" />
               ) : (
@@ -62,12 +62,12 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
               )}
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-semibold">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-blue-800 font-semibold">
                 {isTextbook ? "Textbook Chapter" : "Academic Paper"}
               </span>
               <h2
                 id="citation-drawer-title"
-                className="text-sm font-semibold text-slate-100 line-clamp-1"
+                className="text-sm font-semibold text-slate-900 line-clamp-1"
               >
                 {citation.title || citation.source_id}
               </h2>
@@ -76,7 +76,7 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="p-1.5 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition-colors"
             aria-label="Close citation details"
             type="button"
           >
@@ -85,19 +85,19 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
         </div>
 
         {/* Drawer Body */}
-        <div className="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed text-slate-300">
+        <div className="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed text-slate-700">
           {/* Metadata Grid */}
-          <div className="grid grid-cols-2 gap-3 p-3 rounded-xl bg-slate-950/50 border border-slate-800 font-mono text-[11px]">
+          <div className="grid grid-cols-2 gap-3 p-3 rounded-md bg-slate-50 border border-slate-200 font-mono text-[11px]">
             <div>
               <span className="text-slate-500 block mb-0.5">Source ID</span>
-              <span className="text-slate-200 font-medium break-all">
+              <span className="text-slate-900 font-medium break-all">
                 {citation.source_id}
               </span>
             </div>
 
             <div>
               <span className="text-slate-500 block mb-0.5">Year / Venue</span>
-              <span className="text-slate-200 font-medium">
+              <span className="text-slate-900 font-medium">
                 {citation.year ? `${citation.year}` : "N/A"}
                 {citation.source_type && ` • ${citation.source_type}`}
               </span>
@@ -105,12 +105,12 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
 
             <div>
               <span className="text-slate-500 block mb-0.5">Page Provenance</span>
-              <span className="text-cyan-300 font-medium">{pageInfo}</span>
+              <span className="text-blue-800 font-medium">{pageInfo}</span>
             </div>
 
             <div>
               <span className="text-slate-500 block mb-0.5">Reference Type</span>
-              <span className="text-slate-300">
+              <span className="text-slate-700">
                 {isTextbook ? "Foundational Textbook" : "Peer-Reviewed Paper"}
               </span>
             </div>
@@ -119,10 +119,10 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
           {/* Section / Chapter */}
           {citation.section && (
             <div>
-              <span className="text-slate-400 font-semibold block mb-1">
+              <span className="text-slate-700 font-semibold block mb-1">
                 Section & Topic Path:
               </span>
-              <div className="p-2.5 rounded-lg bg-slate-950/40 border border-slate-800 text-slate-200 font-sans">
+              <div className="p-2.5 rounded-md bg-slate-50 border border-slate-200 text-slate-800 font-sans">
                 {citation.section}
               </div>
             </div>
@@ -131,67 +131,63 @@ export const CitationDrawer: React.FC<CitationDrawerProps> = ({
           {/* Authors */}
           {citation.authors && citation.authors.length > 0 && (
             <div>
-              <span className="text-slate-400 font-semibold block mb-1">
+              <span className="text-slate-700 font-semibold block mb-1">
                 Authors:
               </span>
-              <p className="text-slate-300">
+              <p className="text-slate-800">
                 {citation.authors.join(", ")}
               </p>
             </div>
           )}
 
-          {/* Relevant Excerpt */}
-          {citation.relevant_text && (
+          {/* Formatted Citation */}
+          {citation.formatted_citation && (
             <div>
-              <span className="text-slate-400 font-semibold block mb-1">
-                Verified Literature Excerpt:
+              <span className="text-slate-700 font-semibold block mb-1">
+                Formatted Citation:
               </span>
-              <div className="p-3 rounded-lg bg-slate-950/80 border border-slate-800 text-slate-300 italic text-[11px] leading-relaxed font-sans">
-                "{citation.relevant_text}"
+              <div className="p-3 rounded-md bg-slate-50 border border-slate-200 font-mono text-[11px] text-slate-800 leading-normal">
+                {citation.formatted_citation}
               </div>
             </div>
           )}
 
-          {/* Academic Formatted Citation */}
-          <div>
-            <div className="flex items-center justify-between mb-1">
-              <span className="text-slate-400 font-semibold">
-                Formatted Citation (IEEE / ACM):
+          {/* Relevant Extracted Text */}
+          {citation.relevant_text && (
+            <div>
+              <span className="text-slate-700 font-semibold block mb-1">
+                Retrieved Context Passage:
               </span>
-              <button
-                onClick={handleCopyCitation}
-                className="flex items-center gap-1 text-[11px] font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
-                type="button"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3 w-3 text-emerald-400" />
-                    <span className="text-emerald-300">Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3 w-3" />
-                    <span>Copy Citation</span>
-                  </>
-                )}
-              </button>
+              <div className="p-3 rounded-md bg-slate-50 border border-slate-200 text-slate-800 text-xs italic leading-relaxed font-serif">
+                "{citation.relevant_text}"
+              </div>
             </div>
-            <div className="p-3 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] text-slate-200 break-words">
-              {citation.formatted_citation ||
-                `${citation.title || "Evolutionary Algorithm Corpus"}. Retrieved from EvoAcademy verified knowledge base.`}
-            </div>
-          </div>
+          )}
         </div>
 
-        {/* Drawer Footer */}
-        <div className="flex items-center justify-between px-5 py-3 border-t border-slate-800 bg-slate-950/40 text-xs">
-          <span className="text-[11px] text-slate-500 flex items-center gap-1">
-            <Bookmark className="h-3 w-3 text-cyan-500" />
-            Verified against indexed ChromaDB / BM25 assets
-          </span>
+        {/* Drawer Footer Actions */}
+        <div className="p-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+          <button
+            onClick={handleCopyCitation}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-slate-100 border border-slate-300 text-xs font-medium text-slate-700 transition-colors"
+            type="button"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-emerald-600" />
+                <span className="text-emerald-700">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy className="h-3.5 w-3.5 text-slate-500" />
+                <span>Copy Citation</span>
+              </>
+            )}
+          </button>
+
           <button
             onClick={onClose}
-            className="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition-colors"
+            className="px-4 py-1.5 rounded-md bg-blue-700 hover:bg-blue-800 text-white text-xs font-medium transition-colors"
             type="button"
           >
             Close

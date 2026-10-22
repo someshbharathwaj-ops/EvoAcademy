@@ -24,7 +24,7 @@ const MODES: ModeMetadata[] = [
     id: "WHAT_IS",
     title: "What Is",
     badge: "Concepts",
-    description: "Rigorous definitions, mathematical foundations, and intuitive conceptual analogies.",
+    description: "Definitions, mathematical foundations, and intuitive conceptual analogies.",
     icon: HelpCircle,
     exampleQueryPrefix: "What is ",
   },
@@ -32,7 +32,7 @@ const MODES: ModeMetadata[] = [
     id: "CAN_I_USE",
     title: "Can I Use",
     badge: "Suitability",
-    description: "Evaluates algorithm fitness against your search space, constraints, and objective count.",
+    description: "Evaluates algorithm fitness against search space, constraints, and objectives.",
     icon: Scale,
     exampleQueryPrefix: "Can I use ",
   },
@@ -40,7 +40,7 @@ const MODES: ModeMetadata[] = [
     id: "HOW_TO",
     title: "How To",
     badge: "Procedures",
-    description: "Prerequisites, algorithmic workflows, operator design choices, and common pitfalls.",
+    description: "Prerequisites, algorithmic workflows, operator choices, and common pitfalls.",
     icon: Compass,
     exampleQueryPrefix: "How do I configure ",
   },
@@ -48,7 +48,7 @@ const MODES: ModeMetadata[] = [
     id: "CODE_HELP",
     title: "Code Help",
     badge: "Debugging",
-    description: "Progressive pedagogical hints for operator bugs, selection logic, and fitness functions.",
+    description: "Progressive pedagogical hints for operator bugs, selection logic, and fitness.",
     icon: Code,
     exampleQueryPrefix: "Help me debug this ",
   },
@@ -60,23 +60,23 @@ export const TeachingModeSelector: React.FC<TeachingModeSelectorProps> = ({
   onSelectTemplateIntent,
 }) => {
   return (
-    <div className="w-full bg-slate-900/60 border border-slate-800 rounded-xl p-3 sm:p-4 my-2">
-      <div className="flex items-center justify-between mb-2.5">
-        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-300 uppercase tracking-wider">
-          <Info className="h-3.5 w-3.5 text-slate-400" />
+    <div className="w-full bg-white border border-slate-200 rounded-lg p-3 my-2.5">
+      <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 uppercase tracking-wider">
+          <Info className="h-3.5 w-3.5 text-slate-500" />
           <span>Pedagogical Teaching Modes</span>
         </div>
         {lastDetectedIntent && (
-          <div className="flex items-center gap-1.5 text-xs text-slate-400">
+          <div className="flex items-center gap-1.5 text-xs text-slate-500">
             <span>Last Detected Mode:</span>
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700">
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200">
               {lastDetectedIntent}
             </span>
           </div>
         )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
         {MODES.map((mode) => {
           const Icon = mode.icon;
           const isDetected = lastDetectedIntent === mode.id;
@@ -86,35 +86,35 @@ export const TeachingModeSelector: React.FC<TeachingModeSelectorProps> = ({
             <button
               key={mode.id}
               onClick={() => onSelectTemplateIntent && onSelectTemplateIntent(mode.id)}
-              className={`flex flex-col text-left p-3 rounded-lg border transition-all duration-150 relative ${
+              className={`flex flex-col text-left p-2.5 rounded-md border transition-colors duration-150 relative ${
                 isDetected
-                  ? "bg-slate-850 border-slate-600 shadow-sm"
+                  ? "bg-blue-50/50 border-blue-400 ring-1 ring-blue-400"
                   : isSelected
-                  ? "bg-slate-800/80 border-slate-600"
-                  : "bg-slate-950/40 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/50"
+                  ? "bg-blue-50/30 border-blue-300"
+                  : "bg-slate-50/50 border-slate-200 hover:border-slate-300 hover:bg-slate-100/60"
               }`}
               type="button"
             >
               <div className="flex items-center justify-between w-full mb-1">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <div
-                    className={`p-1.5 rounded-md ${
+                    className={`p-1 rounded ${
                       isDetected
-                        ? "bg-slate-700 text-white"
-                        : "bg-slate-800 text-slate-300"
+                        ? "bg-blue-600 text-white"
+                        : "bg-white border border-slate-200 text-slate-700"
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
                   </div>
-                  <span className="text-xs font-semibold text-slate-200">
+                  <span className="text-xs font-semibold text-slate-900">
                     {mode.title}
                   </span>
                 </div>
-                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">
+                <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
                   {mode.badge}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 leading-snug line-clamp-2 mt-0.5">
+              <p className="text-[11px] text-slate-500 leading-snug line-clamp-2 mt-0.5">
                 {mode.description}
               </p>
             </button>

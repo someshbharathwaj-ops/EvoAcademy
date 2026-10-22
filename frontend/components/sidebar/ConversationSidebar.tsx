@@ -7,10 +7,8 @@ import {
   Trash2,
   ChevronLeft,
   ChevronRight,
-  Sparkles,
   Layers,
   X,
-  AlertCircle,
 } from "lucide-react";
 import { Conversation } from "@/types/mentor";
 
@@ -80,7 +78,7 @@ export function ConversationSidebar({
       {/* Mobile Backdrop */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden animate-in fade-in duration-200"
+          className="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-xs lg:hidden animate-in fade-in duration-150"
           onClick={onCloseMobile}
           aria-hidden="true"
         />
@@ -89,34 +87,34 @@ export function ConversationSidebar({
       {/* Sidebar Container */}
       <aside
         aria-label="Conversation dialogue history"
-        className={`fixed lg:static top-0 bottom-0 left-0 z-50 flex flex-col bg-slate-950 border-r border-slate-800 transition-all duration-300 ease-in-out ${
+        className={`fixed lg:static top-0 bottom-0 left-0 z-50 flex flex-col bg-slate-50 border-r border-slate-200 transition-all duration-200 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         } ${
           isDesktopCollapsed
-            ? "lg:w-16 w-72"
-            : "w-72"
+            ? "lg:w-14 w-72"
+            : "w-64"
         }`}
       >
         {/* Sidebar Header */}
-        <div className="flex items-center justify-between p-3.5 border-b border-slate-800/80">
+        <div className="flex items-center justify-between p-3 border-b border-slate-200">
           {!isDesktopCollapsed ? (
             <div className="flex items-center gap-2 overflow-hidden">
-              <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white shrink-0 shadow-sm">
-                <Layers className="h-4 w-4" />
+              <div className="h-6 w-6 rounded bg-slate-200 text-slate-700 flex items-center justify-center shrink-0">
+                <Layers className="h-3.5 w-3.5" />
               </div>
               <div className="truncate">
-                <span className="font-semibold text-xs tracking-tight text-slate-200">
+                <span className="font-semibold text-xs tracking-tight text-slate-800">
                   Dialogues
                 </span>
-                <span className="ml-1.5 text-[10px] font-mono text-slate-400">
+                <span className="ml-1 text-[11px] font-mono text-slate-500">
                   ({conversations.length})
                 </span>
               </div>
             </div>
           ) : (
             <div className="mx-auto">
-              <div className="h-7 w-7 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center text-white shadow-sm">
-                <Layers className="h-4 w-4" />
+              <div className="h-6 w-6 rounded bg-slate-200 text-slate-700 flex items-center justify-center">
+                <Layers className="h-3.5 w-3.5" />
               </div>
             </div>
           )}
@@ -127,12 +125,12 @@ export function ConversationSidebar({
               type="button"
               onClick={onToggleDesktopCollapse}
               aria-label={isDesktopCollapsed ? "Expand conversation sidebar" : "Collapse conversation sidebar"}
-              className="hidden lg:flex p-1 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-colors"
+              className="hidden lg:flex p-1 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition-colors"
             >
               {isDesktopCollapsed ? (
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-3.5 w-3.5" />
               ) : (
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-3.5 w-3.5" />
               )}
             </button>
 
@@ -141,7 +139,7 @@ export function ConversationSidebar({
               type="button"
               onClick={onCloseMobile}
               aria-label="Close conversation drawer"
-              className="lg:hidden p-1 rounded-md text-slate-400 hover:text-slate-200 hover:bg-slate-900 transition-colors"
+              className="lg:hidden p-1 rounded text-slate-500 hover:text-slate-800 hover:bg-slate-200 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -149,7 +147,7 @@ export function ConversationSidebar({
         </div>
 
         {/* New Chat Action Button */}
-        <div className="p-3">
+        <div className="p-2.5">
           <button
             type="button"
             onClick={() => {
@@ -157,21 +155,21 @@ export function ConversationSidebar({
               onCloseMobile();
             }}
             title="Create new independent dialogue"
-            className={`w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700/80 hover:border-cyan-500/50 text-xs font-medium transition-all shadow-sm group ${
+            className={`w-full flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-medium transition-colors shadow-xs ${
               isDesktopCollapsed ? "lg:px-0" : ""
             }`}
           >
-            <Plus className="h-4 w-4 text-cyan-400 group-hover:rotate-90 transition-transform" />
+            <Plus className="h-3.5 w-3.5 text-slate-700" />
             {!isDesktopCollapsed && <span>New Chat</span>}
           </button>
         </div>
 
         {/* Conversation List */}
-        <div className="flex-1 overflow-y-auto px-2 py-1 space-y-1 divide-y-0">
+        <div className="flex-1 overflow-y-auto px-2 py-1 space-y-1">
           {conversations.length === 0 ? (
             !isDesktopCollapsed && (
-              <div className="px-3 py-6 text-center text-slate-400 text-xs space-y-1">
-                <MessageSquare className="h-5 w-5 mx-auto text-slate-400 mb-2" />
+              <div className="px-3 py-6 text-center text-slate-500 text-xs space-y-1">
+                <MessageSquare className="h-4 w-4 mx-auto text-slate-400 mb-1.5" />
                 <p>No prior conversations.</p>
                 <p className="text-[11px] text-slate-400">Ask a question to start.</p>
               </div>
@@ -188,21 +186,21 @@ export function ConversationSidebar({
                     onSelectConversation(conv.id);
                     onCloseMobile();
                   }}
-                  className={`group relative flex items-center justify-between px-2.5 py-2 rounded-xl text-xs cursor-pointer transition-all ${
+                  className={`group relative flex items-center justify-between px-2.5 py-1.5 rounded-md text-xs cursor-pointer transition-colors ${
                     isActive
-                      ? "bg-slate-900 text-cyan-300 font-medium border border-cyan-800/40 shadow-sm"
-                      : "text-slate-300 hover:text-slate-100 hover:bg-slate-900/60 border border-transparent"
+                      ? "bg-white text-blue-900 font-medium border border-slate-200 shadow-xs"
+                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-transparent"
                   }`}
                   title={conv.title}
                 >
                   <div className="flex items-center gap-2 min-w-0">
                     <MessageSquare
                       className={`h-3.5 w-3.5 shrink-0 ${
-                        isActive ? "text-cyan-400" : "text-slate-400 group-hover:text-slate-300"
+                        isActive ? "text-blue-700" : "text-slate-400 group-hover:text-slate-600"
                       }`}
                     />
                     {!isDesktopCollapsed && (
-                      <span className="truncate max-w-[160px] tracking-tight">
+                      <span className="truncate max-w-[150px]">
                         {conv.title}
                       </span>
                     )}
@@ -212,12 +210,12 @@ export function ConversationSidebar({
                   {!isDesktopCollapsed && (
                     <div className="shrink-0 ml-1">
                       {isConfirmingDelete ? (
-                        <div className="flex items-center gap-1 bg-rose-950/80 px-1.5 py-0.5 rounded border border-rose-800 animate-in fade-in duration-100">
-                          <span className="text-[10px] text-rose-200">Del?</span>
+                        <div className="flex items-center gap-1 bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200 text-rose-800">
+                          <span className="text-[10px]">Del?</span>
                           <button
                             type="button"
                             onClick={(e) => handleConfirmDelete(e, conv.id)}
-                            className="text-[10px] font-bold text-rose-300 hover:text-white px-1"
+                            className="text-[10px] font-bold text-rose-700 hover:text-rose-900 px-0.5"
                             title="Confirm delete"
                           >
                             Yes
@@ -225,7 +223,7 @@ export function ConversationSidebar({
                           <button
                             type="button"
                             onClick={handleCancelDelete}
-                            className="text-[10px] text-slate-400 hover:text-slate-200 px-1"
+                            className="text-[10px] text-slate-500 hover:text-slate-700 px-0.5"
                             title="Cancel"
                           >
                             No
@@ -236,7 +234,7 @@ export function ConversationSidebar({
                           type="button"
                           onClick={(e) => handleDeleteClick(e, conv.id)}
                           aria-label={`Delete conversation: ${conv.title}`}
-                          className="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-rose-400 rounded transition-all focus:opacity-100"
+                          className="opacity-0 group-hover:opacity-100 p-0.5 text-slate-400 hover:text-rose-600 rounded transition-opacity focus:opacity-100"
                           title="Delete conversation"
                         >
                           <Trash2 className="h-3 w-3" />
@@ -250,11 +248,11 @@ export function ConversationSidebar({
           )}
         </div>
 
-        {/* Footer info: Local storage persistence statement */}
+        {/* Footer info */}
         {!isDesktopCollapsed && (
-          <div className="p-3 border-t border-slate-800/80 text-[10px] text-slate-400 font-mono flex items-center justify-between">
-            <span className="truncate">Stored locally in browser</span>
-            <span className="text-slate-400">v0.1</span>
+          <div className="p-2.5 border-t border-slate-200 text-[10px] text-slate-500 font-mono flex items-center justify-between">
+            <span className="truncate">Local Storage Session</span>
+            <span>v0.1</span>
           </div>
         )}
       </aside>

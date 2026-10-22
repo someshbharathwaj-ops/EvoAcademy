@@ -28,11 +28,11 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
   };
 
   return (
-    <div className="my-3 rounded-xl border border-slate-800 bg-slate-950/90 overflow-hidden shadow-md">
-      <div className="flex items-center justify-between px-3.5 py-2 bg-slate-900/90 border-b border-slate-800 text-xs text-slate-300">
+    <div className="my-3 rounded-md border border-slate-700/80 bg-slate-900 overflow-hidden shadow-xs">
+      <div className="flex items-center justify-between px-3.5 py-1.5 bg-slate-800/90 border-b border-slate-700/80 text-xs text-slate-300">
         <div className="flex items-center gap-2">
-          <Terminal className="h-3.5 w-3.5 text-cyan-400" />
-          <span className="font-mono text-[11px] font-semibold text-slate-300 uppercase">
+          <Terminal className="h-3.5 w-3.5 text-blue-400" />
+          <span className="font-mono text-[10px] font-semibold text-slate-300 uppercase tracking-wider">
             {language}
           </span>
           {title && (
@@ -44,7 +44,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
 
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-[11px] font-medium"
+          className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-slate-700/70 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-[11px] font-medium"
           type="button"
           aria-label="Copy code block to clipboard"
         >
@@ -62,7 +62,7 @@ export const CodeBlock: React.FC<CodeBlockProps> = ({
         </button>
       </div>
 
-      <div className="p-3.5 overflow-x-auto text-xs leading-relaxed font-mono text-slate-200">
+      <div className="p-3.5 overflow-x-auto text-xs leading-relaxed font-mono text-slate-100">
         <pre tabIndex={0}>
           <code>{code}</code>
         </pre>

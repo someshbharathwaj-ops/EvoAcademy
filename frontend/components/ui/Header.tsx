@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Dna, CheckCircle2, AlertTriangle, BookOpen, Layers, Menu } from "lucide-react";
+import { Dna, AlertTriangle, BookOpen, Layers, Menu } from "lucide-react";
 import { HealthResponse } from "@/types/mentor";
 
 interface HeaderProps {
@@ -24,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSidebar,
 }) => {
   return (
-    <header className="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30 px-4 lg:px-8 py-3.5 flex items-center justify-between">
+    <header className="border-b border-slate-200 bg-white sticky top-0 z-30 px-4 lg:px-6 py-2.5 flex items-center justify-between">
       {/* Brand Identity */}
       <div className="flex items-center gap-3">
         {onToggleSidebar && (
@@ -32,39 +32,39 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={onToggleSidebar}
             aria-label="Toggle conversations drawer"
-            className="lg:hidden p-1.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white"
+            className="lg:hidden p-1.5 rounded-md bg-white border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50"
           >
             <Menu className="h-4 w-4" />
           </button>
         )}
-        <div className="h-9 w-9 rounded-lg bg-slate-900 border border-slate-700 flex items-center justify-center text-slate-200 shadow-sm">
-          <Dna className="h-5 w-5 stroke-[2]" />
+        <div className="h-8 w-8 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 shrink-0">
+          <Dna className="h-4 w-4 stroke-[2]" />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-base font-semibold tracking-[-0.02em] text-slate-100">
+            <h1 className="text-sm sm:text-base font-semibold tracking-tight text-slate-900">
               EvoAcademy
             </h1>
-            <span className="text-[10px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-700/80">
+            <span className="text-[10px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
               Research Mentor
             </span>
           </div>
-          <p className="text-xs text-slate-400 hidden sm:block tracking-[-0.01em]">
+          <p className="text-xs text-slate-500 hidden sm:block">
             Evolutionary Algorithms & Metaheuristic Optimization
           </p>
         </div>
       </div>
 
       {/* Controls & Telemetry */}
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="flex items-center gap-2 sm:gap-3">
         {/* Backend Connectivity Status Pill */}
         <div
-          className={`flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs transition-colors ${
+          className={`flex items-center gap-1.5 px-2 py-1 rounded-md text-xs font-mono transition-colors ${
             healthLoading
-              ? "text-slate-400"
+              ? "text-slate-500 bg-slate-50 border border-slate-200"
               : health && !healthError
-              ? "text-emerald-400"
-              : "bg-rose-950/40 border border-rose-800/50 text-rose-300"
+              ? "text-slate-600 bg-slate-50 border border-slate-200"
+              : "bg-rose-50 border border-rose-200 text-rose-700"
           }`}
           title={
             health && !healthError
@@ -73,23 +73,23 @@ export const Header: React.FC<HeaderProps> = ({
           }
         >
           {healthLoading ? (
-            <span className="h-2 w-2 rounded-full bg-slate-500 animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-slate-400 animate-pulse" />
           ) : health && !healthError ? (
             <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              <span className="hidden md:inline text-[11px] text-slate-400">Live</span>
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="hidden md:inline text-[11px] text-slate-600">Live</span>
             </span>
           ) : (
             <span className="flex items-center gap-1">
-              <AlertTriangle className="h-3 w-3 text-rose-400" />
+              <AlertTriangle className="h-3 w-3 text-rose-500" />
               <span className="hidden md:inline text-[11px]">Offline</span>
             </span>
           )}
         </div>
 
         {/* Difficulty Depth Selector */}
-        <div className="flex items-center gap-1 bg-slate-900 border border-slate-800 px-2 py-1 rounded-lg">
-          <Layers className="h-3.5 w-3.5 text-slate-400 hidden sm:block" />
+        <div className="flex items-center gap-1.5 bg-white border border-slate-200 px-2 py-1 rounded-md">
+          <Layers className="h-3.5 w-3.5 text-slate-500 hidden sm:block" />
           <select
             value={difficulty}
             onChange={(e) =>
@@ -97,25 +97,19 @@ export const Header: React.FC<HeaderProps> = ({
                 e.target.value as "beginner" | "intermediate" | "advanced"
               )
             }
-            className="bg-transparent text-xs text-slate-200 font-medium focus:outline-none cursor-pointer"
+            className="bg-transparent text-xs text-slate-700 font-medium focus:outline-none cursor-pointer"
             aria-label="Pedagogical depth"
           >
-            <option value="beginner" className="bg-slate-900 text-slate-200">
-              Beginner
-            </option>
-            <option value="intermediate" className="bg-slate-900 text-slate-200">
-              Intermediate
-            </option>
-            <option value="advanced" className="bg-slate-900 text-slate-200">
-              Advanced
-            </option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
           </select>
         </div>
 
         {/* Documentation / About Trigger */}
         <button
           onClick={onOpenAbout}
-          className="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white transition-colors"
+          className="p-1.5 rounded-md bg-white border border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900 transition-colors"
           title="About EvoAcademy knowledge base and policies"
           aria-label="About EvoAcademy"
         >

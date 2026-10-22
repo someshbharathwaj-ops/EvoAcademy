@@ -88,13 +88,13 @@ export function WarningDetailsPopover({ warnings }: WarningDetailsPopoverProps) 
         aria-expanded={isOpen}
         aria-haspopup="dialog"
         aria-label={`Evidence and caution notes: ${warnings.length} available. Click or hover to inspect.`}
-        className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium transition-all focus:outline-none focus:ring-2 focus:ring-amber-500/60 ${
+        className={`flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-mono font-medium transition-colors focus:outline-none focus:ring-1 focus:ring-amber-500 ${
           isOpen
-            ? "bg-amber-900/60 text-amber-200 border border-amber-600 shadow-sm shadow-amber-950"
-            : "bg-amber-950/40 text-amber-300 hover:bg-amber-900/40 border border-amber-800/50"
+            ? "bg-amber-100 text-amber-900 border border-amber-300"
+            : "bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200"
         }`}
       >
-        <AlertTriangle className="h-3 w-3 text-amber-400 shrink-0" />
+        <AlertTriangle className="h-3 w-3 text-amber-600 shrink-0" />
         <span>{warnings.length} {warnings.length === 1 ? "Caution Note" : "Caution Notes"}</span>
       </button>
 
@@ -102,11 +102,11 @@ export function WarningDetailsPopover({ warnings }: WarningDetailsPopoverProps) 
         <div
           role="dialog"
           aria-label="Cautionary and evidence details"
-          className="absolute z-30 left-0 sm:left-auto sm:right-0 mt-1.5 w-[310px] sm:w-[380px] p-3 rounded-xl bg-slate-900 border border-amber-800/70 shadow-xl shadow-black/80 text-xs text-slate-200 animate-in fade-in zoom-in-95 duration-150"
+          className="absolute z-30 left-0 sm:left-auto sm:right-0 mt-1.5 w-[310px] sm:w-[380px] p-3 rounded-md bg-white border border-slate-200 shadow-lg text-xs text-slate-800"
         >
-          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-800">
-            <div className="flex items-center gap-1.5 font-semibold text-amber-300">
-              <Info className="h-3.5 w-3.5 text-amber-400" />
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-150">
+            <div className="flex items-center gap-1.5 font-semibold text-amber-900">
+              <Info className="h-3.5 w-3.5 text-amber-600" />
               <span>Evidence & Caution Notes ({warnings.length})</span>
             </div>
             <button
@@ -116,26 +116,26 @@ export function WarningDetailsPopover({ warnings }: WarningDetailsPopoverProps) 
                 setIsPinned(false);
               }}
               aria-label="Dismiss caution notes"
-              className="p-1 rounded hover:bg-slate-800 text-slate-400 hover:text-slate-200 transition-colors"
+              className="p-1 rounded text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
             >
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="max-h-[260px] overflow-y-auto space-y-2 pr-1 divide-y divide-slate-800/60">
+          <div className="max-h-[260px] overflow-y-auto space-y-2 pr-1 divide-y divide-slate-150">
             {warnings.map((warn, idx) => (
               <div key={idx} className="pt-2 first:pt-0 flex items-start gap-2">
-                <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
-                <p className="text-[11px] leading-relaxed text-amber-200/90 break-words">
+                <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0 mt-0.5" />
+                <p className="text-[11px] leading-relaxed text-slate-700 break-words">
                   {warn}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-400">
+          <div className="mt-2.5 pt-2 border-t border-slate-150 flex items-center justify-between text-[10px] text-slate-500">
             <span>Nonfatal evidence caveat</span>
-            <span className="font-mono text-slate-500">Esc to close</span>
+            <span className="font-mono text-slate-400">Esc to close</span>
           </div>
         </div>
       )}

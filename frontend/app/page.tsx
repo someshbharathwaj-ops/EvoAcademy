@@ -372,7 +372,7 @@ export default function Home() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-slate-950 text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 overflow-hidden">
+    <div className="flex flex-col h-screen bg-slate-50 text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 overflow-hidden">
       {/* Primary Navigation & Telemetry Header */}
       <Header
         health={health}
@@ -403,16 +403,16 @@ export default function Home() {
         <main className="flex-1 flex flex-col min-w-0 max-w-5xl mx-auto overflow-hidden">
           {/* Backend Offline Warning Banner if connection drops */}
           {healthError && !healthLoading && (
-            <div className="mx-4 mt-3 p-3 rounded-xl bg-rose-950/40 border border-rose-800 text-rose-200 text-xs flex items-center justify-between">
+            <div className="mx-4 mt-3 p-3 rounded-md bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between shadow-xs">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-rose-400 shrink-0" />
+                <AlertTriangle className="h-4 w-4 text-rose-600 shrink-0" />
                 <span>
                   <strong>Backend Disconnected:</strong> {healthError}. Ensure the FastAPI service is running on <code>http://127.0.0.1:8000</code>.
                 </span>
               </div>
               <button
                 onClick={() => checkBackendHealth().then(setHealth).catch(() => {})}
-                className="px-2.5 py-1 rounded bg-rose-900 hover:bg-rose-800 text-rose-100 font-medium text-[11px] flex items-center gap-1 transition-colors shrink-0 ml-3"
+                className="px-2.5 py-1 rounded bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-200 font-medium text-[11px] flex items-center gap-1 transition-colors shrink-0 ml-3"
                 type="button"
               >
                 <RefreshCw className="h-3 w-3" />
@@ -425,12 +425,12 @@ export default function Home() {
           {messages.length === 0 ? (
             <div className="flex-1 overflow-y-auto px-4 lg:px-8 py-6 flex flex-col justify-center">
               {/* Hero Domain Intro */}
-              <div className="text-center max-w-2xl mx-auto my-3 space-y-2.5">
-                <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-slate-100">
+              <div className="text-center max-w-2xl mx-auto my-3 space-y-2">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                   Master Evolutionary Algorithms with an Evidence-Grounded AI Mentor
                 </h2>
 
-                <p className="text-sm text-slate-400 leading-relaxed tracking-[-0.01em]">
+                <p className="text-sm text-slate-600 leading-relaxed">
                   Ask questions about Genetic Algorithms, Evolution Strategies, Differential Evolution, and NSGA-II. Multi-turn dialogue maintains context within each chat while keeping separate conversations completely isolated.
                 </p>
               </div>
@@ -454,18 +454,18 @@ export default function Home() {
           ) : (
             /* Multi-Turn Conversation Thread */
             <div className="flex-1 flex flex-col overflow-hidden">
-              <div className="px-4 lg:px-8 py-2 border-b border-slate-900 flex items-center justify-between text-xs text-slate-400">
+              <div className="px-4 lg:px-8 py-2 border-b border-slate-200 bg-white flex items-center justify-between text-xs text-slate-600">
                 <div className="flex items-center gap-2 truncate">
-                  <span className="font-medium text-slate-300 truncate max-w-[240px] sm:max-w-md">
+                  <span className="font-medium text-slate-900 truncate max-w-[240px] sm:max-w-md">
                     {activeConversation.title}
                   </span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-400 shrink-0">
+                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
                     {messages.length} {messages.length === 1 ? "turn" : "turns"}
                   </span>
                 </div>
                 <button
                   onClick={handleClearCurrentConversation}
-                  className="text-[11px] text-slate-500 hover:text-slate-300 transition-colors shrink-0"
+                  className="text-[11px] text-slate-500 hover:text-slate-800 transition-colors shrink-0"
                   type="button"
                 >
                   Clear Dialogue
