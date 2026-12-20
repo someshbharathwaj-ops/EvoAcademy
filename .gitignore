@@ -46,6 +46,7 @@ venv.bak/
 *.swp
 *.swo
 *~
+~$*
 .DS_Store
 
 # Testing and coverage
